@@ -1,0 +1,1541 @@
+\doxysection{fonction.\+h File Reference}
+\hypertarget{fonction_8h}{}\label{fonction_8h}\index{fonction.h@{fonction.h}}
+
+
+centre médical \+: structures et prototypes  
+
+
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+Include dependency graph for fonction.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=273pt]{fonction_8h__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structDate}{Date}}
+\begin{DoxyCompactList}\small\item\em Représente une date (jour/mois/année) \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structPatient}{Patient}}
+\begin{DoxyCompactList}\small\item\em Informations d\textquotesingle{}un patient. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structmaillonPat}{maillon\+Pat}}
+\begin{DoxyCompactList}\small\item\em Maillon pour la file de patients. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structFilePat}{File\+Pat}}
+\begin{DoxyCompactList}\small\item\em File d\textquotesingle{}attente (salle d\textquotesingle{}attente) \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structPraticien}{Praticien}}
+\begin{DoxyCompactList}\small\item\em Représentation d\textquotesingle{}un praticien. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structmaillonPrat}{maillon\+Prat}}
+\begin{DoxyCompactList}\small\item\em Maillon pour la liste chaînée de praticiens. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structSpecialite}{Specialite}}
+\begin{DoxyCompactList}\small\item\em Représentation d\textquotesingle{}une spécialité \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structCentreMedical}{Centre\+Medical}}
+\begin{DoxyCompactList}\small\item\em Structure représentant le centre médical. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{fonction_8h_a0bdd7ad92a30dca936b29f3fb51ceaaa}{ANNEE\+\_\+\+EN\+\_\+\+COURS}}~2026
+\item 
+\#define \mbox{\hyperlink{fonction_8h_a724d9c55ed0b06d25c3a79b082c34841}{MAX\+\_\+\+SPECIALITES}}~20
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef struct \mbox{\hyperlink{structmaillonPat}{maillon\+Pat}} \mbox{\hyperlink{fonction_8h_ab90d390781163a9aafc9a4e591d321eb}{Maillon\+Pat}}
+\begin{DoxyCompactList}\small\item\em Maillon pour la file de patients. \end{DoxyCompactList}\item 
+\Hypertarget{fonction_8h_a7c65a9d7a7dbdf8fda7cd678104bdb53}\label{fonction_8h_a7c65a9d7a7dbdf8fda7cd678104bdb53} 
+typedef struct \mbox{\hyperlink{structmaillonPat}{maillon\+Pat}} \texorpdfstring{$\ast$}{*} {\bfseries Liste\+Pat}
+\item 
+typedef struct \mbox{\hyperlink{structmaillonPrat}{maillon\+Prat}} \mbox{\hyperlink{fonction_8h_a53d6f22bfc5f1a40e948ce8207c270d4}{Maillon\+Prat}}
+\begin{DoxyCompactList}\small\item\em Maillon pour la liste chaînée de praticiens. \end{DoxyCompactList}\item 
+\Hypertarget{fonction_8h_a0000408ba7e74abca67c3bf25f9b8ca0}\label{fonction_8h_a0000408ba7e74abca67c3bf25f9b8ca0} 
+typedef struct \mbox{\hyperlink{structmaillonPrat}{maillon\+Prat}} \texorpdfstring{$\ast$}{*} {\bfseries Liste\+Prat}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}} \{ {\bfseries FALSE}
+, {\bfseries TRUE}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{fonction_8h_af79061d7badc2241865e454bc9a2fb8c}{copier}} (\mbox{\hyperlink{structPatient}{Patient}} \texorpdfstring{$\ast$}{*}T\mbox{[}$\,$\mbox{]}, int i, int j, \mbox{\hyperlink{structPatient}{Patient}} \texorpdfstring{$\ast$}{*}R\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Copie une tranche du tableau T\mbox{[}i..j\mbox{]} dans R. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_a7b38fc165155821c93513459b3a8418c}{fusion}} (\mbox{\hyperlink{structPatient}{Patient}} \texorpdfstring{$\ast$}{*}R\mbox{[}$\,$\mbox{]}, int n, \mbox{\hyperlink{structPatient}{Patient}} \texorpdfstring{$\ast$}{*}S\mbox{[}$\,$\mbox{]}, int m, \mbox{\hyperlink{structPatient}{Patient}} \texorpdfstring{$\ast$}{*}T\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Fusionne deux sous-\/tableaux triés S et T dans R. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_aab33507899b94012fb9ff2036f03c029}{trie\+Fusion}} (\mbox{\hyperlink{structPatient}{Patient}} \texorpdfstring{$\ast$}{*}T\mbox{[}$\,$\mbox{]}, int n)
+\begin{DoxyCompactList}\small\item\em Trie un tableau de patients par fusion. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structFilePat}{File\+Pat}} \mbox{\hyperlink{fonction_8h_a61a63e36f72cf5bbfdbc8e286378deae}{salle\+Att\+Vide}} (void)
+\begin{DoxyCompactList}\small\item\em Crée une file vide. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}} \mbox{\hyperlink{fonction_8h_a862644bda73bacad1373aeed3550a685}{est\+Salle\+Att\+Vide}} (\mbox{\hyperlink{structFilePat}{File\+Pat}} f)
+\begin{DoxyCompactList}\small\item\em Indique si une file est vide. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structFilePat}{File\+Pat}} \mbox{\hyperlink{fonction_8h_a4e21853e85586b48039629ef37af2999}{enfiler}} (\mbox{\hyperlink{structFilePat}{File\+Pat}} f, \mbox{\hyperlink{structPatient}{Patient}} p)
+\begin{DoxyCompactList}\small\item\em Ajoute un patient en fin de file. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structFilePat}{File\+Pat}} \mbox{\hyperlink{fonction_8h_a9ca50449ef3f4b5dafa0f748a45f50b7}{defiler}} (\mbox{\hyperlink{structFilePat}{File\+Pat}} f)
+\begin{DoxyCompactList}\small\item\em Retire le premier élément de la file. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_a4af75a10bc6463b24e0365ba9846b4c5}{afficher\+File}} (\mbox{\hyperlink{structFilePat}{File\+Pat}} f)
+\begin{DoxyCompactList}\small\item\em Affiche le contenu de la file (console) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structPatient}{Patient}} \mbox{\hyperlink{fonction_8h_adec984efab64eafed4788f7d1460e831}{recuperer\+Patient}} (\mbox{\hyperlink{structFilePat}{File\+Pat}} f)
+\begin{DoxyCompactList}\small\item\em Récupère le patient en tête de file (sans le supprimer) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}} \mbox{\hyperlink{fonction_8h_a9176005564f84dd93c064b9604d2b3ec}{liste\+Praticiens\+Vide}} (void)
+\begin{DoxyCompactList}\small\item\em Crée et retourne une liste de praticiens vide (NULL) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}} \mbox{\hyperlink{fonction_8h_a078654b4d5d5fdfa79f0450295ee26fd}{est\+Liste\+Prat\+Vide}} (\mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}} l)
+\begin{DoxyCompactList}\small\item\em Teste si une liste de praticiens est vide. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}} \mbox{\hyperlink{fonction_8h_af00f086d161c6c4808caaf0dd8384cb2}{ajouter\+Prat\+En\+Tete}} (\mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}} l, \mbox{\hyperlink{structPraticien}{Praticien}} prat)
+\begin{DoxyCompactList}\small\item\em Ajoute un praticien en tête de liste. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}} \mbox{\hyperlink{fonction_8h_a794bf6b5612a302cf962c652dd96c820}{supprimer\+Prat\+En\+Tete}} (\mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}} l)
+\begin{DoxyCompactList}\small\item\em Supprime le praticien en tête de liste. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}} \mbox{\hyperlink{fonction_8h_a57f9ddde60f2ee7ccf52d4acd93704a6}{supprimer\+Prat}} (\mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}} l, char \texorpdfstring{$\ast$}{*}nom)
+\begin{DoxyCompactList}\small\item\em Supprime le praticien dont le nom correspond. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_acf405bcbb2a3bbba6f8f840eb53f7347}{afficher\+Praticiens\+Spe}} (\mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}} l, char \texorpdfstring{$\ast$}{*}spe)
+\begin{DoxyCompactList}\small\item\em Affiche les praticiens d\textquotesingle{}une spécialité \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_a0b4a96f1539208845ba6bf3517f27289}{afficher\+Centre}} (\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}centre)
+\begin{DoxyCompactList}\small\item\em Affiche les spécialités et praticiens du centre. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structPraticien}{Praticien}} \mbox{\hyperlink{fonction_8h_ab5fda2a385a075ca1c336e1411cbe0fe}{saisir\+Praticien}} (\mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}} \texorpdfstring{$\ast$}{*}confirm)
+\begin{DoxyCompactList}\small\item\em Saisie interactive d\textquotesingle{}un praticien. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_a6c4575608da86724033d2b0e5ae843d9}{ajouter\+Praticien\+Centre}} (\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}centre)
+\begin{DoxyCompactList}\small\item\em Ajoute un praticien au centre (interaction incluse) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}} \mbox{\hyperlink{fonction_8h_a753aec4687b8c4a07f8c65a726e1c288}{existe\+Praticien\+Dans\+Spe}} (\mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}} l, char \texorpdfstring{$\ast$}{*}nom)
+\begin{DoxyCompactList}\small\item\em Indique si un praticien existe dans la liste. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_a7bbf9d5ee56ef23b35dad7b867e3a9d6}{supprimer\+Praticien\+Centre}} (\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}centre)
+\begin{DoxyCompactList}\small\item\em Supprime un praticien du centre (interaction incluse) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_ad15088ef84e5deaf3a576a65eea7a577}{liberer\+Praticien}} (\mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}prat)
+\begin{DoxyCompactList}\small\item\em Libère les ressources associées à un praticien. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{fonction_8h_a67adaeaff4becbed484abb3df9fa17fc}{rechercher\+Praticien\+Par\+Nom}} (\mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}} l, char \texorpdfstring{$\ast$}{*}nom\+Prat)
+\begin{DoxyCompactList}\small\item\em Recherche un praticien par son nom dans une liste. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_a003c90f1f2d4aabcd942855dd4cec370}{afficher\+Praticiens\+Dispo}} (\mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}} l, const char \texorpdfstring{$\ast$}{*}nom\+Spe)
+\begin{DoxyCompactList}\small\item\em Affiche les praticiens disponibles pour une spécialité \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_a8988ac7c4d833ac6405ed5499cde1589}{afficher\+Prat\+Dispo\+Par\+Spe}} (\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}centre, const char \texorpdfstring{$\ast$}{*}nom\+Spe)
+\begin{DoxyCompactList}\small\item\em Affiche les praticiens disponibles d\textquotesingle{}une spécialité dans le centre. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{fonction_8h_a93e0220949f895ddd4462f5d46e87621}{rechercher\+Specialite}} (\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}centre, const char \texorpdfstring{$\ast$}{*}nom\+Spe)
+\begin{DoxyCompactList}\small\item\em Recherche l\textquotesingle{}index d\textquotesingle{}une spécialité dans le centre. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_aed6f372bda1ac43207bf54a4ff3bc804}{supprimer\+Specialite}} (\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}centre, int index)
+\begin{DoxyCompactList}\small\item\em Supprime une spécialité à l\textquotesingle{}index donné \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_adae204213048d5f0b8fd5c2b744e6dc4}{afficher\+Spe\+Tri\+Lexico}} (\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}centre)
+\begin{DoxyCompactList}\small\item\em Affiche les spécialités triées lexicographiquement. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_abea6f2a60bc32d064e7d044f18f45271}{tri\+Echange\+Spe\+Lexico}} (\mbox{\hyperlink{structSpecialite}{Specialite}} \texorpdfstring{$\ast$}{*}tab\mbox{[}$\,$\mbox{]}, int n)
+\begin{DoxyCompactList}\small\item\em Tri par échange des spécialités (ordre lexicographique) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_a53ddfb449d1418370ae60df9d8e2245d}{echanger}} (\mbox{\hyperlink{structSpecialite}{Specialite}} \texorpdfstring{$\ast$}{*}tab\mbox{[}$\,$\mbox{]}, int i, int j)
+\begin{DoxyCompactList}\small\item\em Échange deux éléments d\textquotesingle{}un tableau de spécialités. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{fonction_8h_a4c0c2ee1bc17084f61cd051c6cf42f42}{plus\+Grand}} (\mbox{\hyperlink{structSpecialite}{Specialite}} \texorpdfstring{$\ast$}{*}tab\mbox{[}$\,$\mbox{]}, int n)
+\begin{DoxyCompactList}\small\item\em Indique si un élément est plus grand que les autres selon le critère. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structPatient}{Patient}} \mbox{\hyperlink{fonction_8h_a87624c73bafe75d844b633285f47b88b}{creer\+Patient}} (const char \texorpdfstring{$\ast$}{*}nom, const char \texorpdfstring{$\ast$}{*}num\+Secu, \mbox{\hyperlink{structDate}{Date}} derniere\+Visite)
+\begin{DoxyCompactList}\small\item\em Crée un \doxylink{structPatient}{Patient} à partir des éléments fournis. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structPatient}{Patient}} \mbox{\hyperlink{fonction_8h_a6621d8d6a8e457a8027a863e90c7d8c2}{saisir\+Patient}} (void)
+\begin{DoxyCompactList}\small\item\em Lance une saisie interactive d\textquotesingle{}un patient. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_a8ab8ec75ed8bb2565c3145d223cdcbc8}{gerer\+Arrivee\+Patient}} (\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}centre)
+\begin{DoxyCompactList}\small\item\em Gère l\textquotesingle{}arrivée d\textquotesingle{}un patient dans le centre (interaction) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}} \mbox{\hyperlink{fonction_8h_a85202d65c9014c7cae502b1f1288558e}{tenter\+Ajout\+Patient}} (\mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}prat, \mbox{\hyperlink{structPatient}{Patient}} pat, const char \texorpdfstring{$\ast$}{*}nom\+Prat)
+\begin{DoxyCompactList}\small\item\em Tente d\textquotesingle{}ajouter un patient à la patientèle d\textquotesingle{}un praticien. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}} \mbox{\hyperlink{fonction_8h_a24d6f42c88c64f1422c7b79b46179372}{saisir\+Et\+Verifier\+Specialite}} (\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}centre, char \texorpdfstring{$\ast$}{*}nom\+Spe, int \texorpdfstring{$\ast$}{*}index)
+\begin{DoxyCompactList}\small\item\em Saisie et vérification d\textquotesingle{}une spécialité \end{DoxyCompactList}\item 
+\mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}} \mbox{\hyperlink{fonction_8h_a5ddb5c18025fc52483f04819a52a5303}{gerer\+Patient\+Suivi}} (\mbox{\hyperlink{structSpecialite}{Specialite}} \texorpdfstring{$\ast$}{*}spe, \mbox{\hyperlink{structPatient}{Patient}} pat)
+\begin{DoxyCompactList}\small\item\em Gére un patient suivi (ajoute à la patientèle si possible) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}} \mbox{\hyperlink{fonction_8h_aa4c2a61ca57f05b111f3a1d9b9182aa9}{gerer\+Patient\+Non\+Suivi}} (\mbox{\hyperlink{structSpecialite}{Specialite}} \texorpdfstring{$\ast$}{*}spe, char \texorpdfstring{$\ast$}{*}nom\+Spe, \mbox{\hyperlink{structPatient}{Patient}} pat)
+\begin{DoxyCompactList}\small\item\em Gère un patient non suivi (création de praticien/nouvelle spe si nécessaire) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_a60cea4d40a8db31644f52a28c8d30e79}{MAJDate\+Der\+Visite}} (\mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}prat, const char \texorpdfstring{$\ast$}{*}num\+Secu)
+\begin{DoxyCompactList}\small\item\em Met à jour la date de dernière visite d\textquotesingle{}un patient. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_a67b4f7e5a5fb489d2f22e1b00dafcce4}{appeler\+Patient}} (\mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}prat)
+\begin{DoxyCompactList}\small\item\em Appelle (retire de la file) le prochain patient pour le praticien. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structPatient}{Patient}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{fonction_8h_acd7c84b6607ba70a9b3202ee213caa01}{rechercher\+Patient\+Par\+Num\+Secu}} (\mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}prat, const char \texorpdfstring{$\ast$}{*}num\+Secu)
+\begin{DoxyCompactList}\small\item\em Recherche un patient par numéro de sécurité sociale. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}} \mbox{\hyperlink{fonction_8h_a2e19c1312ef35e5bee883f3ca9ccd299}{supprimer\+Patient\+Par\+NSS}} (\mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}p, const char \texorpdfstring{$\ast$}{*}numero\+Secu)
+\begin{DoxyCompactList}\small\item\em Supprime un patient par numéro de sécurité sociale. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_a3e3d9f0d57f74f5d2c3bbf11eae1d4d0}{affiche\+Patientele\+Date}} (\mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}prat)
+\begin{DoxyCompactList}\small\item\em Affiche la patientèle triée par date. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_af1756761f4c6282767f3c2d194addf98}{affich\+Patientel\+Lexico}} (\mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}prat)
+\begin{DoxyCompactList}\small\item\em Affiche la patientèle triée lexicographiquement. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_a0bbdada6d558ea0031f114eba131db4b}{afficher\+Patients\+Pas\+Venus\+Depuis}} (\mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}prat, \mbox{\hyperlink{structDate}{Date}} date\+Ref)
+\begin{DoxyCompactList}\small\item\em Affiche les patients n\textquotesingle{}ayant pas visité depuis une date de référence. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_a3065db8e3731695c8312c0a45569706e}{supprimer\+Patients\+Pas\+Venus\+Depuis}} (\mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}prat, \mbox{\hyperlink{structDate}{Date}} date\+Ref)
+\begin{DoxyCompactList}\small\item\em Supprime les patients n\textquotesingle{}ayant pas visité depuis date\+Ref. \end{DoxyCompactList}\item 
+\Hypertarget{fonction_8h_ad4f8173de065316f7d42497060a7792e}\label{fonction_8h_ad4f8173de065316f7d42497060a7792e} 
+void {\bfseries vider\+Buffer} (void)
+\begin{DoxyCompactList}\small\item\em Vide le buffer stdin jusqu\textquotesingle{}au prochain \textquotesingle{}~\newline
+\textquotesingle{}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_aefae46fbe8d628ca5236a88a1a4fd8ae}{nettoyer\+Saisie\+Fgets}} (char \texorpdfstring{$\ast$}{*}chaine, int taille)
+\begin{DoxyCompactList}\small\item\em Nettoie une chaîne lue par fgets (supprime le \textquotesingle{}~\newline
+\textquotesingle{}) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_a6cda2fcd7d47889eb7a6b625048e0f0a}{capitaliser\+Nom}} (char \texorpdfstring{$\ast$}{*}nom)
+\begin{DoxyCompactList}\small\item\em Met en majuscule la première lettre du nom (et minuscule le reste) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structDate}{Date}} \mbox{\hyperlink{fonction_8h_ae541f39668b8e4db2f808d0699c36d45}{saisir\+Date}} ()
+\begin{DoxyCompactList}\small\item\em Saisie d\textquotesingle{}une date (interactive) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structDate}{Date}} \mbox{\hyperlink{fonction_8h_a1ae9a065fbdd512cc6f67beeaca3ea79}{creer\+Date}} (int jour, int mois, int annee)
+\begin{DoxyCompactList}\small\item\em Crée une \doxylink{structDate}{Date} à partir des composants. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structDate}{Date}} \mbox{\hyperlink{fonction_8h_a66e1186abf6880c28a03e2d1672fcb14}{date\+Nulle}} (void)
+\begin{DoxyCompactList}\small\item\em Renvoie une date nulle (0/0/0) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}} \mbox{\hyperlink{fonction_8h_ade3a9d4a64b5ac36a91c2f6f2b9a76f1}{saisie\+Oui}} (const char message\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Demande une saisie oui/non à l\textquotesingle{}utilisateur. \end{DoxyCompactList}\item 
+\Hypertarget{fonction_8h_a519ed5bed4d2a100c27dc710ef06cb8d}\label{fonction_8h_a519ed5bed4d2a100c27dc710ef06cb8d} 
+void {\bfseries attendre\+Entree} (void)
+\item 
+\Hypertarget{fonction_8h_a265d6e425762c582d31637361450de18}\label{fonction_8h_a265d6e425762c582d31637361450de18} 
+void {\bfseries afficher\+Menu\+Principal} (void)
+\begin{DoxyCompactList}\small\item\em Affiche le menu principal. \end{DoxyCompactList}\item 
+\Hypertarget{fonction_8h_a49826090aa276f80947f9a943fe04b19}\label{fonction_8h_a49826090aa276f80947f9a943fe04b19} 
+void {\bfseries afficher\+Menu\+Secretaire} (void)
+\begin{DoxyCompactList}\small\item\em Affiche le menu secrétaire. \end{DoxyCompactList}\item 
+\Hypertarget{fonction_8h_a2d483ca4fadf4f2e18d49b3efc17b7ff}\label{fonction_8h_a2d483ca4fadf4f2e18d49b3efc17b7ff} 
+void {\bfseries afficher\+Menu\+Praticien} (void)
+\begin{DoxyCompactList}\small\item\em Affiche le menu praticien. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_a29ab33f72564ffa03989d05c9330e550}{ecrire1\+Patient}} (FILE \texorpdfstring{$\ast$}{*}fs, \mbox{\hyperlink{structPatient}{Patient}} \texorpdfstring{$\ast$}{*}p)
+\begin{DoxyCompactList}\small\item\em Écrit un patient dans le flux (format interne) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_a4360124bf1e226d905e714d9b98428ca}{ecrire\+Patientele}} (FILE \texorpdfstring{$\ast$}{*}fs, \mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}prat)
+\begin{DoxyCompactList}\small\item\em Écrit la patientèle d\textquotesingle{}un praticien dans le flux. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_a3a3079e94c7864706dfb32b363f0fc7d}{ecrire\+Salle\+Datt}} (FILE \texorpdfstring{$\ast$}{*}fs, \mbox{\hyperlink{structFilePat}{File\+Pat}} Salle\+Att)
+\begin{DoxyCompactList}\small\item\em Écrit la file d\textquotesingle{}attente d\textquotesingle{}un praticien dans le flux. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_a32eb57929891473effc3224becb74032}{ecrire1\+Praticien}} (FILE \texorpdfstring{$\ast$}{*}fs, \mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}prat)
+\begin{DoxyCompactList}\small\item\em Écrit les informations principales d\textquotesingle{}un praticien. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_a1f489b2f2ff4883060e3c086a48e7fde}{ecrire\+Liste\+Prat}} (FILE \texorpdfstring{$\ast$}{*}fs, \mbox{\hyperlink{structSpecialite}{Specialite}} \texorpdfstring{$\ast$}{*}spe, int nb\+Prat)
+\begin{DoxyCompactList}\small\item\em Écrit les premiers {\ttfamily nb\+Prat} praticiens d\textquotesingle{}une spécialité dans le flux. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_aacd97c49aa9415bea2c909874821cd9b}{ecrire1\+Specialite}} (FILE \texorpdfstring{$\ast$}{*}fs, \mbox{\hyperlink{structSpecialite}{Specialite}} \texorpdfstring{$\ast$}{*}spe)
+\begin{DoxyCompactList}\small\item\em Écrit une spécialité (nom et praticiens) dans le flux. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_ac39aa9f9330e4cc7d68ca219d8856873}{ecrire\+Centre}} (FILE \texorpdfstring{$\ast$}{*}fs, \mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}centre)
+\begin{DoxyCompactList}\small\item\em Écrit le centre complet dans le flux. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{fonction_8h_af8183091e4455bc29dc6a2299d38b900}{sauvegarde\+Centre}} (\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}centre, const char \texorpdfstring{$\ast$}{*}nom\+Fichier)
+\begin{DoxyCompactList}\small\item\em Sauvegarde le centre dans le fichier nommé \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structPatient}{Patient}} \mbox{\hyperlink{fonction_8h_ae4c9fde44f4d46caf4037f5fd3153c0a}{lire1\+Patient\+Valeur}} (FILE \texorpdfstring{$\ast$}{*}f)
+\begin{DoxyCompactList}\small\item\em Lit un patient à partir d\textquotesingle{}un flux (format interne) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structPatient}{Patient}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{fonction_8h_a1e27e11d3f25fb7b8afffe6146867eca}{lire1\+Patient\+Ptr}} (FILE \texorpdfstring{$\ast$}{*}f)
+\begin{DoxyCompactList}\small\item\em Lit un patient à partir d\textquotesingle{}un flux et renvoie un pointeur alloué \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structFilePat}{File\+Pat}} \mbox{\hyperlink{fonction_8h_a645da4cf68bf0c75974bf295fe8656d6}{lire\+Salle\+Datt}} (FILE \texorpdfstring{$\ast$}{*}f)
+\begin{DoxyCompactList}\small\item\em Lit une file d\textquotesingle{}attente depuis le flux. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structPraticien}{Praticien}} \mbox{\hyperlink{fonction_8h_a286b356aa52f15b408b8d77f3c5af5ff}{lire1\+Praticien}} (FILE \texorpdfstring{$\ast$}{*}f)
+\begin{DoxyCompactList}\small\item\em Lit un praticien (nom, nb\+Pat, nb\+Max, patientèle et file) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}} \mbox{\hyperlink{fonction_8h_a134b50478c4d677ef0db1eb3d32c336b}{lire\+Liste\+Prat}} (FILE \texorpdfstring{$\ast$}{*}f, int nb\+Prat)
+\begin{DoxyCompactList}\small\item\em Lit {\ttfamily nb\+Prat} praticiens et construit une liste. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structSpecialite}{Specialite}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{fonction_8h_a3d963f3c0412cf07c44d5f8b51ea3e92}{lire\+Specialite}} (FILE \texorpdfstring{$\ast$}{*}f)
+\begin{DoxyCompactList}\small\item\em Lit une spécialité (nom puis praticiens) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{fonction_8h_a32629d5b489fbef1bc28ddead400d93e}{lire\+Centre}} (FILE \texorpdfstring{$\ast$}{*}f)
+\begin{DoxyCompactList}\small\item\em Lit un centre depuis le flux. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{fonction_8h_afe74c2325137fd176fd370082312d232}{chargement\+Centre}} (char \texorpdfstring{$\ast$}{*}nomfich)
+\begin{DoxyCompactList}\small\item\em Charge le centre depuis un fichier. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_a9ac46f0553bcaaef7c3131bc59368fa6}{liberer\+Patient}} (\mbox{\hyperlink{structPatient}{Patient}} \texorpdfstring{$\ast$}{*}pat)
+\begin{DoxyCompactList}\small\item\em Libère la mémoire allouée pour un patient. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_acb6616ee489668c82d2ada2b96b9d7f1}{liberer\+Liste\+Praticien}} (\mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}} l)
+\begin{DoxyCompactList}\small\item\em Libère tous les praticiens d\textquotesingle{}une liste. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_aa4155a6e77b85086331e080b355b0874}{liberer\+Specialite}} (\mbox{\hyperlink{structSpecialite}{Specialite}} \texorpdfstring{$\ast$}{*}spe)
+\begin{DoxyCompactList}\small\item\em Libère une spécialité (praticiens + structure) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{fonction_8h_aa39965aef7d8e22cba6cb3b53f6751dc}{liberer\+Centre}} (\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}centre)
+\begin{DoxyCompactList}\small\item\em Libère l\textquotesingle{}ensemble du centre médical (spécialités et praticiens) \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+centre médical \+: structures et prototypes 
+
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{fonction_8h_a0bdd7ad92a30dca936b29f3fb51ceaaa}\label{fonction_8h_a0bdd7ad92a30dca936b29f3fb51ceaaa} 
+\index{fonction.h@{fonction.h}!ANNEE\_EN\_COURS@{ANNEE\_EN\_COURS}}
+\index{ANNEE\_EN\_COURS@{ANNEE\_EN\_COURS}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{ANNEE\_EN\_COURS}{ANNEE\_EN\_COURS}}
+{\footnotesize\ttfamily \#define ANNEE\+\_\+\+EN\+\_\+\+COURS~2026}
+
+Valeur par défaut pour l\textquotesingle{}année courante utilisée dans l\textquotesingle{}application \Hypertarget{fonction_8h_a724d9c55ed0b06d25c3a79b082c34841}\label{fonction_8h_a724d9c55ed0b06d25c3a79b082c34841} 
+\index{fonction.h@{fonction.h}!MAX\_SPECIALITES@{MAX\_SPECIALITES}}
+\index{MAX\_SPECIALITES@{MAX\_SPECIALITES}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{MAX\_SPECIALITES}{MAX\_SPECIALITES}}
+{\footnotesize\ttfamily \#define MAX\+\_\+\+SPECIALITES~20}
+
+Nombre maximum de spécialités supportées par le centre 
+
+\doxysubsection{Typedef Documentation}
+\Hypertarget{fonction_8h_ab90d390781163a9aafc9a4e591d321eb}\label{fonction_8h_ab90d390781163a9aafc9a4e591d321eb} 
+\index{fonction.h@{fonction.h}!MaillonPat@{MaillonPat}}
+\index{MaillonPat@{MaillonPat}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{MaillonPat}{MaillonPat}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{structmaillonPat}{maillon\+Pat}} \mbox{\hyperlink{fonction_8h_ab90d390781163a9aafc9a4e591d321eb}{Maillon\+Pat}}}
+
+
+
+Maillon pour la file de patients. 
+
+Contient un {\ttfamily \doxylink{structPatient}{Patient}} (valeur) et un pointeur vers le maillon suivant. \Hypertarget{fonction_8h_a53d6f22bfc5f1a40e948ce8207c270d4}\label{fonction_8h_a53d6f22bfc5f1a40e948ce8207c270d4} 
+\index{fonction.h@{fonction.h}!MaillonPrat@{MaillonPrat}}
+\index{MaillonPrat@{MaillonPrat}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{MaillonPrat}{MaillonPrat}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{structmaillonPrat}{maillon\+Prat}} \mbox{\hyperlink{fonction_8h_a53d6f22bfc5f1a40e948ce8207c270d4}{Maillon\+Prat}}}
+
+
+
+Maillon pour la liste chaînée de praticiens. 
+
+Contient une structure {\ttfamily \doxylink{structPraticien}{Praticien}} (valeur) et un pointeur vers le maillon suivant. 
+
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}\label{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58} 
+\index{fonction.h@{fonction.h}!Booleen@{Booleen}}
+\index{Booleen@{Booleen}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{Booleen}{Booleen}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}}}
+
+Booleen simple (FALSE/\+TRUE) 
+
+\doxysubsection{Function Documentation}
+\Hypertarget{fonction_8h_a3e3d9f0d57f74f5d2c3bbf11eae1d4d0}\label{fonction_8h_a3e3d9f0d57f74f5d2c3bbf11eae1d4d0} 
+\index{fonction.h@{fonction.h}!affichePatienteleDate@{affichePatienteleDate}}
+\index{affichePatienteleDate@{affichePatienteleDate}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{affichePatienteleDate()}{affichePatienteleDate()}}
+{\footnotesize\ttfamily void affiche\+Patientele\+Date (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}}]{prat }\end{DoxyParamCaption})}
+
+
+
+Affiche la patientèle triée par date. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em prat} & praticien \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_a0b4a96f1539208845ba6bf3517f27289}\label{fonction_8h_a0b4a96f1539208845ba6bf3517f27289} 
+\index{fonction.h@{fonction.h}!afficherCentre@{afficherCentre}}
+\index{afficherCentre@{afficherCentre}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{afficherCentre()}{afficherCentre()}}
+{\footnotesize\ttfamily void afficher\+Centre (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}}]{centre }\end{DoxyParamCaption})}
+
+
+
+Affiche les spécialités et praticiens du centre. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em centre} & pointeur vers le centre médical \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_a4af75a10bc6463b24e0365ba9846b4c5}\label{fonction_8h_a4af75a10bc6463b24e0365ba9846b4c5} 
+\index{fonction.h@{fonction.h}!afficherFile@{afficherFile}}
+\index{afficherFile@{afficherFile}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{afficherFile()}{afficherFile()}}
+{\footnotesize\ttfamily void afficher\+File (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structFilePat}{File\+Pat}}}]{f }\end{DoxyParamCaption})}
+
+
+
+Affiche le contenu de la file (console) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em f} & file à afficher \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_a0bbdada6d558ea0031f114eba131db4b}\label{fonction_8h_a0bbdada6d558ea0031f114eba131db4b} 
+\index{fonction.h@{fonction.h}!afficherPatientsPasVenusDepuis@{afficherPatientsPasVenusDepuis}}
+\index{afficherPatientsPasVenusDepuis@{afficherPatientsPasVenusDepuis}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{afficherPatientsPasVenusDepuis()}{afficherPatientsPasVenusDepuis()}}
+{\footnotesize\ttfamily void afficher\+Patients\+Pas\+Venus\+Depuis (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}}]{prat,  }\item[{\mbox{\hyperlink{structDate}{Date}}}]{date\+Ref }\end{DoxyParamCaption})}
+
+
+
+Affiche les patients n\textquotesingle{}ayant pas visité depuis une date de référence. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em prat} & praticien \\
+\hline
+{\em date\+Ref} & date de référence \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_a8988ac7c4d833ac6405ed5499cde1589}\label{fonction_8h_a8988ac7c4d833ac6405ed5499cde1589} 
+\index{fonction.h@{fonction.h}!afficherPratDispoParSpe@{afficherPratDispoParSpe}}
+\index{afficherPratDispoParSpe@{afficherPratDispoParSpe}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{afficherPratDispoParSpe()}{afficherPratDispoParSpe()}}
+{\footnotesize\ttfamily void afficher\+Prat\+Dispo\+Par\+Spe (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}}]{centre,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{nom\+Spe }\end{DoxyParamCaption})}
+
+
+
+Affiche les praticiens disponibles d\textquotesingle{}une spécialité dans le centre. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em centre} & pointeur vers le centre médical \\
+\hline
+{\em nom\+Spe} & nom de la spécialité \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_a003c90f1f2d4aabcd942855dd4cec370}\label{fonction_8h_a003c90f1f2d4aabcd942855dd4cec370} 
+\index{fonction.h@{fonction.h}!afficherPraticiensDispo@{afficherPraticiensDispo}}
+\index{afficherPraticiensDispo@{afficherPraticiensDispo}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{afficherPraticiensDispo()}{afficherPraticiensDispo()}}
+{\footnotesize\ttfamily void afficher\+Praticiens\+Dispo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}}}]{l,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{nom\+Spe }\end{DoxyParamCaption})}
+
+
+
+Affiche les praticiens disponibles pour une spécialité 
+
+
+\begin{DoxyParams}{Parameters}
+{\em l} & liste de praticiens \\
+\hline
+{\em nom\+Spe} & nom de la spécialité \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_acf405bcbb2a3bbba6f8f840eb53f7347}\label{fonction_8h_acf405bcbb2a3bbba6f8f840eb53f7347} 
+\index{fonction.h@{fonction.h}!afficherPraticiensSpe@{afficherPraticiensSpe}}
+\index{afficherPraticiensSpe@{afficherPraticiensSpe}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{afficherPraticiensSpe()}{afficherPraticiensSpe()}}
+{\footnotesize\ttfamily void afficher\+Praticiens\+Spe (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}}}]{l,  }\item[{char \texorpdfstring{$\ast$}{*}}]{spe }\end{DoxyParamCaption})}
+
+
+
+Affiche les praticiens d\textquotesingle{}une spécialité 
+
+
+\begin{DoxyParams}{Parameters}
+{\em l} & liste de praticiens \\
+\hline
+{\em spe} & nom de la spécialité (chaine) \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_adae204213048d5f0b8fd5c2b744e6dc4}\label{fonction_8h_adae204213048d5f0b8fd5c2b744e6dc4} 
+\index{fonction.h@{fonction.h}!afficherSpeTriLexico@{afficherSpeTriLexico}}
+\index{afficherSpeTriLexico@{afficherSpeTriLexico}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{afficherSpeTriLexico()}{afficherSpeTriLexico()}}
+{\footnotesize\ttfamily void afficher\+Spe\+Tri\+Lexico (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}}]{centre }\end{DoxyParamCaption})}
+
+
+
+Affiche les spécialités triées lexicographiquement. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em centre} & pointeur vers le centre \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_af1756761f4c6282767f3c2d194addf98}\label{fonction_8h_af1756761f4c6282767f3c2d194addf98} 
+\index{fonction.h@{fonction.h}!affichPatientelLexico@{affichPatientelLexico}}
+\index{affichPatientelLexico@{affichPatientelLexico}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{affichPatientelLexico()}{affichPatientelLexico()}}
+{\footnotesize\ttfamily void affich\+Patientel\+Lexico (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}}]{prat }\end{DoxyParamCaption})}
+
+
+
+Affiche la patientèle triée lexicographiquement. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em prat} & praticien \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_af00f086d161c6c4808caaf0dd8384cb2}\label{fonction_8h_af00f086d161c6c4808caaf0dd8384cb2} 
+\index{fonction.h@{fonction.h}!ajouterPratEnTete@{ajouterPratEnTete}}
+\index{ajouterPratEnTete@{ajouterPratEnTete}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{ajouterPratEnTete()}{ajouterPratEnTete()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}} ajouter\+Prat\+En\+Tete (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}}}]{l,  }\item[{\mbox{\hyperlink{structPraticien}{Praticien}}}]{prat }\end{DoxyParamCaption})}
+
+
+
+Ajoute un praticien en tête de liste. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em l} & liste existante \\
+\hline
+{\em prat} & praticien à insérer \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+nouvelle tête de liste 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a6c4575608da86724033d2b0e5ae843d9}\label{fonction_8h_a6c4575608da86724033d2b0e5ae843d9} 
+\index{fonction.h@{fonction.h}!ajouterPraticienCentre@{ajouterPraticienCentre}}
+\index{ajouterPraticienCentre@{ajouterPraticienCentre}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{ajouterPraticienCentre()}{ajouterPraticienCentre()}}
+{\footnotesize\ttfamily void ajouter\+Praticien\+Centre (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}}]{centre }\end{DoxyParamCaption})}
+
+
+
+Ajoute un praticien au centre (interaction incluse) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em centre} & pointeur vers le centre médical \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_a67b4f7e5a5fb489d2f22e1b00dafcce4}\label{fonction_8h_a67b4f7e5a5fb489d2f22e1b00dafcce4} 
+\index{fonction.h@{fonction.h}!appelerPatient@{appelerPatient}}
+\index{appelerPatient@{appelerPatient}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{appelerPatient()}{appelerPatient()}}
+{\footnotesize\ttfamily void appeler\+Patient (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}}]{prat }\end{DoxyParamCaption})}
+
+
+
+Appelle (retire de la file) le prochain patient pour le praticien. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em prat} & praticien \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_a6cda2fcd7d47889eb7a6b625048e0f0a}\label{fonction_8h_a6cda2fcd7d47889eb7a6b625048e0f0a} 
+\index{fonction.h@{fonction.h}!capitaliserNom@{capitaliserNom}}
+\index{capitaliserNom@{capitaliserNom}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{capitaliserNom()}{capitaliserNom()}}
+{\footnotesize\ttfamily void capitaliser\+Nom (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{nom }\end{DoxyParamCaption})}
+
+
+
+Met en majuscule la première lettre du nom (et minuscule le reste) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em nom} & chaîne modifiée en place \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_afe74c2325137fd176fd370082312d232}\label{fonction_8h_afe74c2325137fd176fd370082312d232} 
+\index{fonction.h@{fonction.h}!chargementCentre@{chargementCentre}}
+\index{chargementCentre@{chargementCentre}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{chargementCentre()}{chargementCentre()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*} chargement\+Centre (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{nomfich }\end{DoxyParamCaption})}
+
+
+
+Charge le centre depuis un fichier. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em nomfich} & chemin du fichier \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+pointeur vers \doxylink{structCentreMedical}{Centre\+Medical} (malloc) ou NULL 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_af79061d7badc2241865e454bc9a2fb8c}\label{fonction_8h_af79061d7badc2241865e454bc9a2fb8c} 
+\index{fonction.h@{fonction.h}!copier@{copier}}
+\index{copier@{copier}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{copier()}{copier()}}
+{\footnotesize\ttfamily void copier (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPatient}{Patient}} \texorpdfstring{$\ast$}{*}}]{T\mbox{[}$\,$\mbox{]},  }\item[{int}]{i,  }\item[{int}]{j,  }\item[{\mbox{\hyperlink{structPatient}{Patient}} \texorpdfstring{$\ast$}{*}}]{R\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Copie une tranche du tableau T\mbox{[}i..j\mbox{]} dans R. 
+
+Fonctions utilitaires pour tableaux de patients (tri, fusion) 
+\begin{DoxyParams}{Parameters}
+{\em T} & tableau source de pointeurs vers \doxylink{structPatient}{Patient} \\
+\hline
+{\em i} & indice de début (inclus) \\
+\hline
+{\em j} & indice de fin (inclus) \\
+\hline
+{\em R} & tableau destination (doit être préalloué) \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_a1ae9a065fbdd512cc6f67beeaca3ea79}\label{fonction_8h_a1ae9a065fbdd512cc6f67beeaca3ea79} 
+\index{fonction.h@{fonction.h}!creerDate@{creerDate}}
+\index{creerDate@{creerDate}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{creerDate()}{creerDate()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structDate}{Date}} creer\+Date (\begin{DoxyParamCaption}\item[{int}]{jour,  }\item[{int}]{mois,  }\item[{int}]{annee }\end{DoxyParamCaption})}
+
+
+
+Crée une \doxylink{structDate}{Date} à partir des composants. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em jour} & jour \\
+\hline
+{\em mois} & mois \\
+\hline
+{\em annee} & année \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{structDate}{Date} construite 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a87624c73bafe75d844b633285f47b88b}\label{fonction_8h_a87624c73bafe75d844b633285f47b88b} 
+\index{fonction.h@{fonction.h}!creerPatient@{creerPatient}}
+\index{creerPatient@{creerPatient}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{creerPatient()}{creerPatient()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPatient}{Patient}} creer\+Patient (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{nom,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{num\+Secu,  }\item[{\mbox{\hyperlink{structDate}{Date}}}]{derniere\+Visite }\end{DoxyParamCaption})}
+
+
+
+Crée un \doxylink{structPatient}{Patient} à partir des éléments fournis. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em nom} & nom du patient \\
+\hline
+{\em num\+Secu} & numéro de sécurité sociale (chaîne) \\
+\hline
+{\em derniere\+Visite} & date de dernière visite \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{structPatient}{Patient} struct rempli 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a66e1186abf6880c28a03e2d1672fcb14}\label{fonction_8h_a66e1186abf6880c28a03e2d1672fcb14} 
+\index{fonction.h@{fonction.h}!dateNulle@{dateNulle}}
+\index{dateNulle@{dateNulle}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{dateNulle()}{dateNulle()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structDate}{Date}} date\+Nulle (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Renvoie une date nulle (0/0/0) 
+
+\begin{DoxyReturn}{Returns}
+\doxylink{structDate}{Date} nulle 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a9ca50449ef3f4b5dafa0f748a45f50b7}\label{fonction_8h_a9ca50449ef3f4b5dafa0f748a45f50b7} 
+\index{fonction.h@{fonction.h}!defiler@{defiler}}
+\index{defiler@{defiler}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{defiler()}{defiler()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structFilePat}{File\+Pat}} defiler (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structFilePat}{File\+Pat}}}]{f }\end{DoxyParamCaption})}
+
+
+
+Retire le premier élément de la file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em f} & file courante \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+file mise à jour 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a53ddfb449d1418370ae60df9d8e2245d}\label{fonction_8h_a53ddfb449d1418370ae60df9d8e2245d} 
+\index{fonction.h@{fonction.h}!echanger@{echanger}}
+\index{echanger@{echanger}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{echanger()}{echanger()}}
+{\footnotesize\ttfamily void echanger (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structSpecialite}{Specialite}} \texorpdfstring{$\ast$}{*}}]{tab\mbox{[}$\,$\mbox{]},  }\item[{int}]{i,  }\item[{int}]{j }\end{DoxyParamCaption})}
+
+
+
+Échange deux éléments d\textquotesingle{}un tableau de spécialités. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em tab} & tableau \\
+\hline
+{\em i} & indice 1 \\
+\hline
+{\em j} & indice 2 \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_a29ab33f72564ffa03989d05c9330e550}\label{fonction_8h_a29ab33f72564ffa03989d05c9330e550} 
+\index{fonction.h@{fonction.h}!ecrire1Patient@{ecrire1Patient}}
+\index{ecrire1Patient@{ecrire1Patient}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{ecrire1Patient()}{ecrire1Patient()}}
+{\footnotesize\ttfamily void ecrire1\+Patient (\begin{DoxyParamCaption}\item[{FILE \texorpdfstring{$\ast$}{*}}]{fs,  }\item[{\mbox{\hyperlink{structPatient}{Patient}} \texorpdfstring{$\ast$}{*}}]{p }\end{DoxyParamCaption})}
+
+
+
+Écrit un patient dans le flux (format interne) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fs} & flux de sortie \\
+\hline
+{\em p} & pointeur vers le patient \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_a32eb57929891473effc3224becb74032}\label{fonction_8h_a32eb57929891473effc3224becb74032} 
+\index{fonction.h@{fonction.h}!ecrire1Praticien@{ecrire1Praticien}}
+\index{ecrire1Praticien@{ecrire1Praticien}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{ecrire1Praticien()}{ecrire1Praticien()}}
+{\footnotesize\ttfamily void ecrire1\+Praticien (\begin{DoxyParamCaption}\item[{FILE \texorpdfstring{$\ast$}{*}}]{fs,  }\item[{\mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}}]{prat }\end{DoxyParamCaption})}
+
+
+
+Écrit les informations principales d\textquotesingle{}un praticien. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fs} & flux de sortie \\
+\hline
+{\em prat} & pointeur vers le praticien \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_aacd97c49aa9415bea2c909874821cd9b}\label{fonction_8h_aacd97c49aa9415bea2c909874821cd9b} 
+\index{fonction.h@{fonction.h}!ecrire1Specialite@{ecrire1Specialite}}
+\index{ecrire1Specialite@{ecrire1Specialite}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{ecrire1Specialite()}{ecrire1Specialite()}}
+{\footnotesize\ttfamily void ecrire1\+Specialite (\begin{DoxyParamCaption}\item[{FILE \texorpdfstring{$\ast$}{*}}]{fs,  }\item[{\mbox{\hyperlink{structSpecialite}{Specialite}} \texorpdfstring{$\ast$}{*}}]{spe }\end{DoxyParamCaption})}
+
+
+
+Écrit une spécialité (nom et praticiens) dans le flux. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fs} & flux de sortie \\
+\hline
+{\em spe} & pointeur vers la spécialité \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_ac39aa9f9330e4cc7d68ca219d8856873}\label{fonction_8h_ac39aa9f9330e4cc7d68ca219d8856873} 
+\index{fonction.h@{fonction.h}!ecrireCentre@{ecrireCentre}}
+\index{ecrireCentre@{ecrireCentre}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{ecrireCentre()}{ecrireCentre()}}
+{\footnotesize\ttfamily void ecrire\+Centre (\begin{DoxyParamCaption}\item[{FILE \texorpdfstring{$\ast$}{*}}]{fs,  }\item[{\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}}]{centre }\end{DoxyParamCaption})}
+
+
+
+Écrit le centre complet dans le flux. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fs} & flux \\
+\hline
+{\em centre} & pointeur vers le centre \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_a1f489b2f2ff4883060e3c086a48e7fde}\label{fonction_8h_a1f489b2f2ff4883060e3c086a48e7fde} 
+\index{fonction.h@{fonction.h}!ecrireListePrat@{ecrireListePrat}}
+\index{ecrireListePrat@{ecrireListePrat}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{ecrireListePrat()}{ecrireListePrat()}}
+{\footnotesize\ttfamily void ecrire\+Liste\+Prat (\begin{DoxyParamCaption}\item[{FILE \texorpdfstring{$\ast$}{*}}]{fs,  }\item[{\mbox{\hyperlink{structSpecialite}{Specialite}} \texorpdfstring{$\ast$}{*}}]{spe,  }\item[{int}]{nb\+Prat }\end{DoxyParamCaption})}
+
+
+
+Écrit les premiers {\ttfamily nb\+Prat} praticiens d\textquotesingle{}une spécialité dans le flux. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fs} & flux de sortie \\
+\hline
+{\em spe} & pointeur vers la spécialité \\
+\hline
+{\em nb\+Prat} & nombre de praticiens à écrire \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_a4360124bf1e226d905e714d9b98428ca}\label{fonction_8h_a4360124bf1e226d905e714d9b98428ca} 
+\index{fonction.h@{fonction.h}!ecrirePatientele@{ecrirePatientele}}
+\index{ecrirePatientele@{ecrirePatientele}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{ecrirePatientele()}{ecrirePatientele()}}
+{\footnotesize\ttfamily void ecrire\+Patientele (\begin{DoxyParamCaption}\item[{FILE \texorpdfstring{$\ast$}{*}}]{fs,  }\item[{\mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}}]{prat }\end{DoxyParamCaption})}
+
+
+
+Écrit la patientèle d\textquotesingle{}un praticien dans le flux. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fs} & flux de sortie \\
+\hline
+{\em prat} & pointeur vers le praticien \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_a3a3079e94c7864706dfb32b363f0fc7d}\label{fonction_8h_a3a3079e94c7864706dfb32b363f0fc7d} 
+\index{fonction.h@{fonction.h}!ecrireSalleDatt@{ecrireSalleDatt}}
+\index{ecrireSalleDatt@{ecrireSalleDatt}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{ecrireSalleDatt()}{ecrireSalleDatt()}}
+{\footnotesize\ttfamily void ecrire\+Salle\+Datt (\begin{DoxyParamCaption}\item[{FILE \texorpdfstring{$\ast$}{*}}]{fs,  }\item[{\mbox{\hyperlink{structFilePat}{File\+Pat}}}]{Salle\+Att }\end{DoxyParamCaption})}
+
+
+
+Écrit la file d\textquotesingle{}attente d\textquotesingle{}un praticien dans le flux. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fs} & flux de sortie \\
+\hline
+{\em Salle\+Att} & file d\textquotesingle{}attente à écrire \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_a4e21853e85586b48039629ef37af2999}\label{fonction_8h_a4e21853e85586b48039629ef37af2999} 
+\index{fonction.h@{fonction.h}!enfiler@{enfiler}}
+\index{enfiler@{enfiler}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{enfiler()}{enfiler()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structFilePat}{File\+Pat}} enfiler (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structFilePat}{File\+Pat}}}]{f,  }\item[{\mbox{\hyperlink{structPatient}{Patient}}}]{p }\end{DoxyParamCaption})}
+
+
+
+Ajoute un patient en fin de file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em f} & file courante \\
+\hline
+{\em p} & patient (copie) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+file mise à jour 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a078654b4d5d5fdfa79f0450295ee26fd}\label{fonction_8h_a078654b4d5d5fdfa79f0450295ee26fd} 
+\index{fonction.h@{fonction.h}!estListePratVide@{estListePratVide}}
+\index{estListePratVide@{estListePratVide}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{estListePratVide()}{estListePratVide()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}} est\+Liste\+Prat\+Vide (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}}}]{l }\end{DoxyParamCaption})}
+
+
+
+Teste si une liste de praticiens est vide. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em l} & liste à tester \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+TRUE si vide, FALSE sinon 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a862644bda73bacad1373aeed3550a685}\label{fonction_8h_a862644bda73bacad1373aeed3550a685} 
+\index{fonction.h@{fonction.h}!estSalleAttVide@{estSalleAttVide}}
+\index{estSalleAttVide@{estSalleAttVide}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{estSalleAttVide()}{estSalleAttVide()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}} est\+Salle\+Att\+Vide (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structFilePat}{File\+Pat}}}]{f }\end{DoxyParamCaption})}
+
+
+
+Indique si une file est vide. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em f} & la file \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+TRUE si vide, FALSE sinon 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a753aec4687b8c4a07f8c65a726e1c288}\label{fonction_8h_a753aec4687b8c4a07f8c65a726e1c288} 
+\index{fonction.h@{fonction.h}!existePraticienDansSpe@{existePraticienDansSpe}}
+\index{existePraticienDansSpe@{existePraticienDansSpe}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{existePraticienDansSpe()}{existePraticienDansSpe()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}} existe\+Praticien\+Dans\+Spe (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}}}]{l,  }\item[{char \texorpdfstring{$\ast$}{*}}]{nom }\end{DoxyParamCaption})}
+
+
+
+Indique si un praticien existe dans la liste. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em l} & liste de praticiens \\
+\hline
+{\em nom} & nom recherché \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+TRUE si trouvé, FALSE sinon 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a7b38fc165155821c93513459b3a8418c}\label{fonction_8h_a7b38fc165155821c93513459b3a8418c} 
+\index{fonction.h@{fonction.h}!fusion@{fusion}}
+\index{fusion@{fusion}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{fusion()}{fusion()}}
+{\footnotesize\ttfamily void fusion (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPatient}{Patient}} \texorpdfstring{$\ast$}{*}}]{R\mbox{[}$\,$\mbox{]},  }\item[{int}]{n,  }\item[{\mbox{\hyperlink{structPatient}{Patient}} \texorpdfstring{$\ast$}{*}}]{S\mbox{[}$\,$\mbox{]},  }\item[{int}]{m,  }\item[{\mbox{\hyperlink{structPatient}{Patient}} \texorpdfstring{$\ast$}{*}}]{T\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Fusionne deux sous-\/tableaux triés S et T dans R. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em R} & tableau résultat (doit contenir au moins n+m éléments) \\
+\hline
+{\em n} & taille du tableau R source initiale \\
+\hline
+{\em S} & premier tableau trié \\
+\hline
+{\em m} & taille du tableau S \\
+\hline
+{\em T} & second tableau trié \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_a8ab8ec75ed8bb2565c3145d223cdcbc8}\label{fonction_8h_a8ab8ec75ed8bb2565c3145d223cdcbc8} 
+\index{fonction.h@{fonction.h}!gererArriveePatient@{gererArriveePatient}}
+\index{gererArriveePatient@{gererArriveePatient}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{gererArriveePatient()}{gererArriveePatient()}}
+{\footnotesize\ttfamily void gerer\+Arrivee\+Patient (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}}]{centre }\end{DoxyParamCaption})}
+
+
+
+Gère l\textquotesingle{}arrivée d\textquotesingle{}un patient dans le centre (interaction) 
+
+Gère l\textquotesingle{}arrivée d\textquotesingle{}un patient (alias)
+
+
+\begin{DoxyParams}{Parameters}
+{\em centre} & pointeur vers le centre médical\\
+\hline
+\end{DoxyParams}
+Gère l\textquotesingle{}arrivée d\textquotesingle{}un patient dans le centre (interaction) \Hypertarget{fonction_8h_aa4c2a61ca57f05b111f3a1d9b9182aa9}\label{fonction_8h_aa4c2a61ca57f05b111f3a1d9b9182aa9} 
+\index{fonction.h@{fonction.h}!gererPatientNonSuivi@{gererPatientNonSuivi}}
+\index{gererPatientNonSuivi@{gererPatientNonSuivi}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{gererPatientNonSuivi()}{gererPatientNonSuivi()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}} gerer\+Patient\+Non\+Suivi (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structSpecialite}{Specialite}} \texorpdfstring{$\ast$}{*}}]{spe,  }\item[{char \texorpdfstring{$\ast$}{*}}]{nom\+Spe,  }\item[{\mbox{\hyperlink{structPatient}{Patient}}}]{pat }\end{DoxyParamCaption})}
+
+
+
+Gère un patient non suivi (création de praticien/nouvelle spe si nécessaire) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em spe} & spécialité (peut être NULL si non trouvée) \\
+\hline
+{\em nom\+Spe} & nom de la spécialité \\
+\hline
+{\em pat} & patient \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+TRUE si succes 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a5ddb5c18025fc52483f04819a52a5303}\label{fonction_8h_a5ddb5c18025fc52483f04819a52a5303} 
+\index{fonction.h@{fonction.h}!gererPatientSuivi@{gererPatientSuivi}}
+\index{gererPatientSuivi@{gererPatientSuivi}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{gererPatientSuivi()}{gererPatientSuivi()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}} gerer\+Patient\+Suivi (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structSpecialite}{Specialite}} \texorpdfstring{$\ast$}{*}}]{spe,  }\item[{\mbox{\hyperlink{structPatient}{Patient}}}]{pat }\end{DoxyParamCaption})}
+
+
+
+Gére un patient suivi (ajoute à la patientèle si possible) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em spe} & spécialité \\
+\hline
+{\em pat} & patient \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+TRUE si succes 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_aa39965aef7d8e22cba6cb3b53f6751dc}\label{fonction_8h_aa39965aef7d8e22cba6cb3b53f6751dc} 
+\index{fonction.h@{fonction.h}!libererCentre@{libererCentre}}
+\index{libererCentre@{libererCentre}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{libererCentre()}{libererCentre()}}
+{\footnotesize\ttfamily void liberer\+Centre (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}}]{centre }\end{DoxyParamCaption})}
+
+
+
+Libère l\textquotesingle{}ensemble du centre médical (spécialités et praticiens) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em centre} & pointeur vers le centre (malloc) \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_acb6616ee489668c82d2ada2b96b9d7f1}\label{fonction_8h_acb6616ee489668c82d2ada2b96b9d7f1} 
+\index{fonction.h@{fonction.h}!libererListePraticien@{libererListePraticien}}
+\index{libererListePraticien@{libererListePraticien}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{libererListePraticien()}{libererListePraticien()}}
+{\footnotesize\ttfamily void liberer\+Liste\+Praticien (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}}}]{l }\end{DoxyParamCaption})}
+
+
+
+Libère tous les praticiens d\textquotesingle{}une liste. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em l} & liste de praticiens (chaque praticien est libéré et les maillons aussi) \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_a9ac46f0553bcaaef7c3131bc59368fa6}\label{fonction_8h_a9ac46f0553bcaaef7c3131bc59368fa6} 
+\index{fonction.h@{fonction.h}!libererPatient@{libererPatient}}
+\index{libererPatient@{libererPatient}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{libererPatient()}{libererPatient()}}
+{\footnotesize\ttfamily void liberer\+Patient (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPatient}{Patient}} \texorpdfstring{$\ast$}{*}}]{pat }\end{DoxyParamCaption})}
+
+
+
+Libère la mémoire allouée pour un patient. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em pat} & pointeur vers le patient (malloc) \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_ad15088ef84e5deaf3a576a65eea7a577}\label{fonction_8h_ad15088ef84e5deaf3a576a65eea7a577} 
+\index{fonction.h@{fonction.h}!libererPraticien@{libererPraticien}}
+\index{libererPraticien@{libererPraticien}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{libererPraticien()}{libererPraticien()}}
+{\footnotesize\ttfamily void liberer\+Praticien (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}}]{prat }\end{DoxyParamCaption})}
+
+
+
+Libère les ressources associées à un praticien. 
+
+Libère les ressources allouées pour un praticien.
+
+
+\begin{DoxyParams}{Parameters}
+{\em prat} & pointeur vers le praticien\\
+\hline
+{\em prat} & pointeur vers le praticien (libère la patientèle et la file)\\
+\hline
+\end{DoxyParams}
+Libère les ressources associées à un praticien.
+
+
+\begin{DoxyParams}{Parameters}
+{\em prat} & pointeur vers le praticien (libère la patientèle et la file) \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_aa4155a6e77b85086331e080b355b0874}\label{fonction_8h_aa4155a6e77b85086331e080b355b0874} 
+\index{fonction.h@{fonction.h}!libererSpecialite@{libererSpecialite}}
+\index{libererSpecialite@{libererSpecialite}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{libererSpecialite()}{libererSpecialite()}}
+{\footnotesize\ttfamily void liberer\+Specialite (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structSpecialite}{Specialite}} \texorpdfstring{$\ast$}{*}}]{spe }\end{DoxyParamCaption})}
+
+
+
+Libère une spécialité (praticiens + structure) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em spe} & pointeur vers la spécialité (malloc) \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_a1e27e11d3f25fb7b8afffe6146867eca}\label{fonction_8h_a1e27e11d3f25fb7b8afffe6146867eca} 
+\index{fonction.h@{fonction.h}!lire1PatientPtr@{lire1PatientPtr}}
+\index{lire1PatientPtr@{lire1PatientPtr}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{lire1PatientPtr()}{lire1PatientPtr()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPatient}{Patient}} \texorpdfstring{$\ast$}{*} lire1\+Patient\+Ptr (\begin{DoxyParamCaption}\item[{FILE \texorpdfstring{$\ast$}{*}}]{f }\end{DoxyParamCaption})}
+
+
+
+Lit un patient à partir d\textquotesingle{}un flux et renvoie un pointeur alloué 
+
+
+\begin{DoxyParams}{Parameters}
+{\em f} & flux d\textquotesingle{}entrée \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+pointeur vers un \doxylink{structPatient}{Patient} alloué (malloc) -\/ à libérer par l\textquotesingle{}appelant 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_ae4c9fde44f4d46caf4037f5fd3153c0a}\label{fonction_8h_ae4c9fde44f4d46caf4037f5fd3153c0a} 
+\index{fonction.h@{fonction.h}!lire1PatientValeur@{lire1PatientValeur}}
+\index{lire1PatientValeur@{lire1PatientValeur}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{lire1PatientValeur()}{lire1PatientValeur()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPatient}{Patient}} lire1\+Patient\+Valeur (\begin{DoxyParamCaption}\item[{FILE \texorpdfstring{$\ast$}{*}}]{f }\end{DoxyParamCaption})}
+
+
+
+Lit un patient à partir d\textquotesingle{}un flux (format interne) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em f} & flux d\textquotesingle{}entrée \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{structPatient}{Patient} lu (valeur) 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a286b356aa52f15b408b8d77f3c5af5ff}\label{fonction_8h_a286b356aa52f15b408b8d77f3c5af5ff} 
+\index{fonction.h@{fonction.h}!lire1Praticien@{lire1Praticien}}
+\index{lire1Praticien@{lire1Praticien}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{lire1Praticien()}{lire1Praticien()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPraticien}{Praticien}} lire1\+Praticien (\begin{DoxyParamCaption}\item[{FILE \texorpdfstring{$\ast$}{*}}]{f }\end{DoxyParamCaption})}
+
+
+
+Lit un praticien (nom, nb\+Pat, nb\+Max, patientèle et file) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em f} & flux d\textquotesingle{}entrée \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{structPraticien}{Praticien} initialisé (valeur) 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a32629d5b489fbef1bc28ddead400d93e}\label{fonction_8h_a32629d5b489fbef1bc28ddead400d93e} 
+\index{fonction.h@{fonction.h}!lireCentre@{lireCentre}}
+\index{lireCentre@{lireCentre}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{lireCentre()}{lireCentre()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*} lire\+Centre (\begin{DoxyParamCaption}\item[{FILE \texorpdfstring{$\ast$}{*}}]{f }\end{DoxyParamCaption})}
+
+
+
+Lit un centre depuis le flux. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em f} & flux d\textquotesingle{}entrée \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+pointeur vers \doxylink{structCentreMedical}{Centre\+Medical} (malloc) ou NULL 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a134b50478c4d677ef0db1eb3d32c336b}\label{fonction_8h_a134b50478c4d677ef0db1eb3d32c336b} 
+\index{fonction.h@{fonction.h}!lireListePrat@{lireListePrat}}
+\index{lireListePrat@{lireListePrat}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{lireListePrat()}{lireListePrat()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}} lire\+Liste\+Prat (\begin{DoxyParamCaption}\item[{FILE \texorpdfstring{$\ast$}{*}}]{f,  }\item[{int}]{nb\+Prat }\end{DoxyParamCaption})}
+
+
+
+Lit {\ttfamily nb\+Prat} praticiens et construit une liste. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em f} & flux d\textquotesingle{}entrée \\
+\hline
+{\em nb\+Prat} & nombre de praticiens à lire \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Liste\+Prat contenant les praticiens lus 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a645da4cf68bf0c75974bf295fe8656d6}\label{fonction_8h_a645da4cf68bf0c75974bf295fe8656d6} 
+\index{fonction.h@{fonction.h}!lireSalleDatt@{lireSalleDatt}}
+\index{lireSalleDatt@{lireSalleDatt}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{lireSalleDatt()}{lireSalleDatt()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structFilePat}{File\+Pat}} lire\+Salle\+Datt (\begin{DoxyParamCaption}\item[{FILE \texorpdfstring{$\ast$}{*}}]{f }\end{DoxyParamCaption})}
+
+
+
+Lit une file d\textquotesingle{}attente depuis le flux. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em f} & flux d\textquotesingle{}entrée \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{structFilePat}{File\+Pat} initialisée contenant les patients lus 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a3d963f3c0412cf07c44d5f8b51ea3e92}\label{fonction_8h_a3d963f3c0412cf07c44d5f8b51ea3e92} 
+\index{fonction.h@{fonction.h}!lireSpecialite@{lireSpecialite}}
+\index{lireSpecialite@{lireSpecialite}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{lireSpecialite()}{lireSpecialite()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structSpecialite}{Specialite}} \texorpdfstring{$\ast$}{*} lire\+Specialite (\begin{DoxyParamCaption}\item[{FILE \texorpdfstring{$\ast$}{*}}]{f }\end{DoxyParamCaption})}
+
+
+
+Lit une spécialité (nom puis praticiens) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em f} & flux d\textquotesingle{}entrée \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+pointeur vers \doxylink{structSpecialite}{Specialite} (malloc) -\/ à libérer par l\textquotesingle{}appelant 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a9176005564f84dd93c064b9604d2b3ec}\label{fonction_8h_a9176005564f84dd93c064b9604d2b3ec} 
+\index{fonction.h@{fonction.h}!listePraticiensVide@{listePraticiensVide}}
+\index{listePraticiensVide@{listePraticiensVide}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{listePraticiensVide()}{listePraticiensVide()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}} liste\+Praticiens\+Vide (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Crée et retourne une liste de praticiens vide (NULL) 
+
+\begin{DoxyReturn}{Returns}
+Liste\+Prat vide 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a60cea4d40a8db31644f52a28c8d30e79}\label{fonction_8h_a60cea4d40a8db31644f52a28c8d30e79} 
+\index{fonction.h@{fonction.h}!MAJDateDerVisite@{MAJDateDerVisite}}
+\index{MAJDateDerVisite@{MAJDateDerVisite}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{MAJDateDerVisite()}{MAJDateDerVisite()}}
+{\footnotesize\ttfamily void MAJDate\+Der\+Visite (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}}]{prat,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{num\+Secu }\end{DoxyParamCaption})}
+
+
+
+Met à jour la date de dernière visite d\textquotesingle{}un patient. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em prat} & praticien \\
+\hline
+{\em num\+Secu} & numéro de sécurité sociale du patient \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_aefae46fbe8d628ca5236a88a1a4fd8ae}\label{fonction_8h_aefae46fbe8d628ca5236a88a1a4fd8ae} 
+\index{fonction.h@{fonction.h}!nettoyerSaisieFgets@{nettoyerSaisieFgets}}
+\index{nettoyerSaisieFgets@{nettoyerSaisieFgets}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{nettoyerSaisieFgets()}{nettoyerSaisieFgets()}}
+{\footnotesize\ttfamily void nettoyer\+Saisie\+Fgets (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{chaine,  }\item[{int}]{taille }\end{DoxyParamCaption})}
+
+
+
+Nettoie une chaîne lue par fgets (supprime le \textquotesingle{}~\newline
+\textquotesingle{}) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em chaine} & buffer contenant la chaîne \\
+\hline
+{\em taille} & taille du buffer \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_a4c0c2ee1bc17084f61cd051c6cf42f42}\label{fonction_8h_a4c0c2ee1bc17084f61cd051c6cf42f42} 
+\index{fonction.h@{fonction.h}!plusGrand@{plusGrand}}
+\index{plusGrand@{plusGrand}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{plusGrand()}{plusGrand()}}
+{\footnotesize\ttfamily int plus\+Grand (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structSpecialite}{Specialite}} \texorpdfstring{$\ast$}{*}}]{tab\mbox{[}$\,$\mbox{]},  }\item[{int}]{n }\end{DoxyParamCaption})}
+
+
+
+Indique si un élément est plus grand que les autres selon le critère. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em tab} & tableau de spécialités \\
+\hline
+{\em n} & nombre d\textquotesingle{}éléments \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+indice de l\textquotesingle{}élément "{}plus grand"{} ou -\/1 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_acd7c84b6607ba70a9b3202ee213caa01}\label{fonction_8h_acd7c84b6607ba70a9b3202ee213caa01} 
+\index{fonction.h@{fonction.h}!rechercherPatientParNumSecu@{rechercherPatientParNumSecu}}
+\index{rechercherPatientParNumSecu@{rechercherPatientParNumSecu}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{rechercherPatientParNumSecu()}{rechercherPatientParNumSecu()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPatient}{Patient}} \texorpdfstring{$\ast$}{*} rechercher\+Patient\+Par\+Num\+Secu (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}}]{prat,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{num\+Secu }\end{DoxyParamCaption})}
+
+
+
+Recherche un patient par numéro de sécurité sociale. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em prat} & praticien \\
+\hline
+{\em num\+Secu} & numéro recherché \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+pointeur vers \doxylink{structPatient}{Patient} ou NULL 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a67adaeaff4becbed484abb3df9fa17fc}\label{fonction_8h_a67adaeaff4becbed484abb3df9fa17fc} 
+\index{fonction.h@{fonction.h}!rechercherPraticienParNom@{rechercherPraticienParNom}}
+\index{rechercherPraticienParNom@{rechercherPraticienParNom}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{rechercherPraticienParNom()}{rechercherPraticienParNom()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*} rechercher\+Praticien\+Par\+Nom (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}}}]{l,  }\item[{char \texorpdfstring{$\ast$}{*}}]{nom\+Prat }\end{DoxyParamCaption})}
+
+
+
+Recherche un praticien par son nom dans une liste. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em l} & liste de praticiens \\
+\hline
+{\em nom\+Prat} & nom recherché \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+pointeur vers le praticien ou NULL 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a93e0220949f895ddd4462f5d46e87621}\label{fonction_8h_a93e0220949f895ddd4462f5d46e87621} 
+\index{fonction.h@{fonction.h}!rechercherSpecialite@{rechercherSpecialite}}
+\index{rechercherSpecialite@{rechercherSpecialite}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{rechercherSpecialite()}{rechercherSpecialite()}}
+{\footnotesize\ttfamily int rechercher\+Specialite (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}}]{centre,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{nom\+Spe }\end{DoxyParamCaption})}
+
+
+
+Recherche l\textquotesingle{}index d\textquotesingle{}une spécialité dans le centre. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em centre} & pointeur vers le centre \\
+\hline
+{\em nom\+Spe} & nom de la spécialité recherchée \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+index (\texorpdfstring{$>$}{>}=0) si trouvée, -\/1 sinon 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_adec984efab64eafed4788f7d1460e831}\label{fonction_8h_adec984efab64eafed4788f7d1460e831} 
+\index{fonction.h@{fonction.h}!recupererPatient@{recupererPatient}}
+\index{recupererPatient@{recupererPatient}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{recupererPatient()}{recupererPatient()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPatient}{Patient}} recuperer\+Patient (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structFilePat}{File\+Pat}}}]{f }\end{DoxyParamCaption})}
+
+
+
+Récupère le patient en tête de file (sans le supprimer) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em f} & file \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{structPatient}{Patient} en tête 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_ade3a9d4a64b5ac36a91c2f6f2b9a76f1}\label{fonction_8h_ade3a9d4a64b5ac36a91c2f6f2b9a76f1} 
+\index{fonction.h@{fonction.h}!saisieOui@{saisieOui}}
+\index{saisieOui@{saisieOui}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{saisieOui()}{saisieOui()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}} saisie\+Oui (\begin{DoxyParamCaption}\item[{const char}]{message\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Demande une saisie oui/non à l\textquotesingle{}utilisateur. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em message} & message affiché \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+TRUE si oui, FALSE sinon 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_ae541f39668b8e4db2f808d0699c36d45}\label{fonction_8h_ae541f39668b8e4db2f808d0699c36d45} 
+\index{fonction.h@{fonction.h}!saisirDate@{saisirDate}}
+\index{saisirDate@{saisirDate}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{saisirDate()}{saisirDate()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structDate}{Date}} saisir\+Date (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Saisie d\textquotesingle{}une date (interactive) 
+
+\begin{DoxyReturn}{Returns}
+\doxylink{structDate}{Date} saisie 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a24d6f42c88c64f1422c7b79b46179372}\label{fonction_8h_a24d6f42c88c64f1422c7b79b46179372} 
+\index{fonction.h@{fonction.h}!saisirEtVerifierSpecialite@{saisirEtVerifierSpecialite}}
+\index{saisirEtVerifierSpecialite@{saisirEtVerifierSpecialite}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{saisirEtVerifierSpecialite()}{saisirEtVerifierSpecialite()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}} saisir\+Et\+Verifier\+Specialite (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}}]{centre,  }\item[{char \texorpdfstring{$\ast$}{*}}]{nom\+Spe,  }\item[{int \texorpdfstring{$\ast$}{*}}]{index }\end{DoxyParamCaption})}
+
+
+
+Saisie et vérification d\textquotesingle{}une spécialité 
+
+
+\begin{DoxyParams}{Parameters}
+{\em centre} & pointeur vers le centre \\
+\hline
+{\em nom\+Spe} & buffer pour stocker le nom saisi \\
+\hline
+{\em index} & pointeur pour stocker l\textquotesingle{}index trouvé \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+TRUE si spécialité existante (ou ajoutée), FALSE sinon 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a6621d8d6a8e457a8027a863e90c7d8c2}\label{fonction_8h_a6621d8d6a8e457a8027a863e90c7d8c2} 
+\index{fonction.h@{fonction.h}!saisirPatient@{saisirPatient}}
+\index{saisirPatient@{saisirPatient}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{saisirPatient()}{saisirPatient()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPatient}{Patient}} saisir\+Patient (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Lance une saisie interactive d\textquotesingle{}un patient. 
+
+\begin{DoxyReturn}{Returns}
+\doxylink{structPatient}{Patient} saisi 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_ab5fda2a385a075ca1c336e1411cbe0fe}\label{fonction_8h_ab5fda2a385a075ca1c336e1411cbe0fe} 
+\index{fonction.h@{fonction.h}!saisirPraticien@{saisirPraticien}}
+\index{saisirPraticien@{saisirPraticien}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{saisirPraticien()}{saisirPraticien()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPraticien}{Praticien}} saisir\+Praticien (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}} \texorpdfstring{$\ast$}{*}}]{confirm }\end{DoxyParamCaption})}
+
+
+
+Saisie interactive d\textquotesingle{}un praticien. 
+
+Fonctions de gestion des praticiens et du centre 
+\begin{DoxyParams}{Parameters}
+{\em confirm} & pointeur booléen renseigné à TRUE si l\textquotesingle{}utilisateur confirme \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+le praticien saisi (initialisé) 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a61a63e36f72cf5bbfdbc8e286378deae}\label{fonction_8h_a61a63e36f72cf5bbfdbc8e286378deae} 
+\index{fonction.h@{fonction.h}!salleAttVide@{salleAttVide}}
+\index{salleAttVide@{salleAttVide}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{salleAttVide()}{salleAttVide()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structFilePat}{File\+Pat}} salle\+Att\+Vide (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Crée une file vide. 
+
+Fonctions pour la file (salle d\textquotesingle{}attente) \begin{DoxyReturn}{Returns}
+\doxylink{structFilePat}{File\+Pat} initialisée 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_af8183091e4455bc29dc6a2299d38b900}\label{fonction_8h_af8183091e4455bc29dc6a2299d38b900} 
+\index{fonction.h@{fonction.h}!sauvegardeCentre@{sauvegardeCentre}}
+\index{sauvegardeCentre@{sauvegardeCentre}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{sauvegardeCentre()}{sauvegardeCentre()}}
+{\footnotesize\ttfamily int sauvegarde\+Centre (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}}]{centre,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{nom\+Fichier }\end{DoxyParamCaption})}
+
+
+
+Sauvegarde le centre dans le fichier nommé 
+
+
+\begin{DoxyParams}{Parameters}
+{\em centre} & pointeur vers le centre \\
+\hline
+{\em nom\+Fichier} & nom du fichier de sauvegarde \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 si succès, 0 sinon 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a2e19c1312ef35e5bee883f3ca9ccd299}\label{fonction_8h_a2e19c1312ef35e5bee883f3ca9ccd299} 
+\index{fonction.h@{fonction.h}!supprimerPatientParNSS@{supprimerPatientParNSS}}
+\index{supprimerPatientParNSS@{supprimerPatientParNSS}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{supprimerPatientParNSS()}{supprimerPatientParNSS()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}} supprimer\+Patient\+Par\+NSS (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}}]{p,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{numero\+Secu }\end{DoxyParamCaption})}
+
+
+
+Supprime un patient par numéro de sécurité sociale. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & praticien \\
+\hline
+{\em numero\+Secu} & numéro de sécurité sociale \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+TRUE si supprimé, FALSE sinon 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a3065db8e3731695c8312c0a45569706e}\label{fonction_8h_a3065db8e3731695c8312c0a45569706e} 
+\index{fonction.h@{fonction.h}!supprimerPatientsPasVenusDepuis@{supprimerPatientsPasVenusDepuis}}
+\index{supprimerPatientsPasVenusDepuis@{supprimerPatientsPasVenusDepuis}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{supprimerPatientsPasVenusDepuis()}{supprimerPatientsPasVenusDepuis()}}
+{\footnotesize\ttfamily void supprimer\+Patients\+Pas\+Venus\+Depuis (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}}]{prat,  }\item[{\mbox{\hyperlink{structDate}{Date}}}]{date\+Ref }\end{DoxyParamCaption})}
+
+
+
+Supprime les patients n\textquotesingle{}ayant pas visité depuis date\+Ref. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em prat} & praticien \\
+\hline
+{\em date\+Ref} & date de référence \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_a57f9ddde60f2ee7ccf52d4acd93704a6}\label{fonction_8h_a57f9ddde60f2ee7ccf52d4acd93704a6} 
+\index{fonction.h@{fonction.h}!supprimerPrat@{supprimerPrat}}
+\index{supprimerPrat@{supprimerPrat}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{supprimerPrat()}{supprimerPrat()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}} supprimer\+Prat (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}}}]{l,  }\item[{char \texorpdfstring{$\ast$}{*}}]{nom }\end{DoxyParamCaption})}
+
+
+
+Supprime le praticien dont le nom correspond. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em l} & liste de praticiens \\
+\hline
+{\em nom} & nom du praticien à supprimer \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+liste mise à jour 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a794bf6b5612a302cf962c652dd96c820}\label{fonction_8h_a794bf6b5612a302cf962c652dd96c820} 
+\index{fonction.h@{fonction.h}!supprimerPratEnTete@{supprimerPratEnTete}}
+\index{supprimerPratEnTete@{supprimerPratEnTete}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{supprimerPratEnTete()}{supprimerPratEnTete()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}} supprimer\+Prat\+En\+Tete (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structmaillonPrat}{Liste\+Prat}}}]{l }\end{DoxyParamCaption})}
+
+
+
+Supprime le praticien en tête de liste. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em l} & liste existante (non vide) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+nouvelle tête de liste 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_a7bbf9d5ee56ef23b35dad7b867e3a9d6}\label{fonction_8h_a7bbf9d5ee56ef23b35dad7b867e3a9d6} 
+\index{fonction.h@{fonction.h}!supprimerPraticienCentre@{supprimerPraticienCentre}}
+\index{supprimerPraticienCentre@{supprimerPraticienCentre}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{supprimerPraticienCentre()}{supprimerPraticienCentre()}}
+{\footnotesize\ttfamily void supprimer\+Praticien\+Centre (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}}]{centre }\end{DoxyParamCaption})}
+
+
+
+Supprime un praticien du centre (interaction incluse) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em centre} & pointeur vers le centre médical \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_aed6f372bda1ac43207bf54a4ff3bc804}\label{fonction_8h_aed6f372bda1ac43207bf54a4ff3bc804} 
+\index{fonction.h@{fonction.h}!supprimerSpecialite@{supprimerSpecialite}}
+\index{supprimerSpecialite@{supprimerSpecialite}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{supprimerSpecialite()}{supprimerSpecialite()}}
+{\footnotesize\ttfamily void supprimer\+Specialite (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCentreMedical}{Centre\+Medical}} \texorpdfstring{$\ast$}{*}}]{centre,  }\item[{int}]{index }\end{DoxyParamCaption})}
+
+
+
+Supprime une spécialité à l\textquotesingle{}index donné 
+
+
+\begin{DoxyParams}{Parameters}
+{\em centre} & pointeur vers le centre \\
+\hline
+{\em index} & index de la spécialité à supprimer \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_a85202d65c9014c7cae502b1f1288558e}\label{fonction_8h_a85202d65c9014c7cae502b1f1288558e} 
+\index{fonction.h@{fonction.h}!tenterAjoutPatient@{tenterAjoutPatient}}
+\index{tenterAjoutPatient@{tenterAjoutPatient}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{tenterAjoutPatient()}{tenterAjoutPatient()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}} tenter\+Ajout\+Patient (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPraticien}{Praticien}} \texorpdfstring{$\ast$}{*}}]{prat,  }\item[{\mbox{\hyperlink{structPatient}{Patient}}}]{pat,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{nom\+Prat }\end{DoxyParamCaption})}
+
+
+
+Tente d\textquotesingle{}ajouter un patient à la patientèle d\textquotesingle{}un praticien. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em prat} & pointeur vers le praticien \\
+\hline
+{\em pat} & patient à ajouter \\
+\hline
+{\em nom\+Prat} & nom du praticien (pour message) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+TRUE si ajouté, FALSE sinon 
+\end{DoxyReturn}
+\Hypertarget{fonction_8h_abea6f2a60bc32d064e7d044f18f45271}\label{fonction_8h_abea6f2a60bc32d064e7d044f18f45271} 
+\index{fonction.h@{fonction.h}!triEchangeSpeLexico@{triEchangeSpeLexico}}
+\index{triEchangeSpeLexico@{triEchangeSpeLexico}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{triEchangeSpeLexico()}{triEchangeSpeLexico()}}
+{\footnotesize\ttfamily void tri\+Echange\+Spe\+Lexico (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structSpecialite}{Specialite}} \texorpdfstring{$\ast$}{*}}]{tab\mbox{[}$\,$\mbox{]},  }\item[{int}]{n }\end{DoxyParamCaption})}
+
+
+
+Tri par échange des spécialités (ordre lexicographique) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em tab} & tableau de pointeurs vers \doxylink{structSpecialite}{Specialite} \\
+\hline
+{\em n} & nombre d\textquotesingle{}éléments \\
+\hline
+\end{DoxyParams}
+\Hypertarget{fonction_8h_aab33507899b94012fb9ff2036f03c029}\label{fonction_8h_aab33507899b94012fb9ff2036f03c029} 
+\index{fonction.h@{fonction.h}!trieFusion@{trieFusion}}
+\index{trieFusion@{trieFusion}!fonction.h@{fonction.h}}
+\doxysubsubsection{\texorpdfstring{trieFusion()}{trieFusion()}}
+{\footnotesize\ttfamily void trie\+Fusion (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPatient}{Patient}} \texorpdfstring{$\ast$}{*}}]{T\mbox{[}$\,$\mbox{]},  }\item[{int}]{n }\end{DoxyParamCaption})}
+
+
+
+Trie un tableau de patients par fusion. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em T} & tableau de pointeurs vers \doxylink{structPatient}{Patient} \\
+\hline
+{\em n} & nombre d\textquotesingle{}éléments \\
+\hline
+\end{DoxyParams}

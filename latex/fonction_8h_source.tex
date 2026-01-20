@@ -1,0 +1,241 @@
+\doxysection{fonction.\+h}
+\hypertarget{fonction_8h_source}{}\label{fonction_8h_source}\mbox{\hyperlink{fonction_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <stdlib.h>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <string.h>}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ ANNEE\_EN\_COURS\ 2026}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ MAX\_SPECIALITES\ 20}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{FALSE,\ TRUE\}\ \mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00025\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structDate_aa46f17e2418a7a21573b1210f30b4e72}{jour}};\ \ \ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structDate_a9ce0f4d74252d7d1bf097ed047fbf880}{mois}};\ \ \ }
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structDate_a350753866b672814ff1c44c55b2d20ca}{annee}};\ \ }
+\DoxyCodeLine{00029\ \}\ \mbox{\hyperlink{structDate}{Date}};}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00037\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{char}\ nom[30];}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{char}\ numero\_sec\_social[16];}
+\DoxyCodeLine{00040\ \ \ \ \ \mbox{\hyperlink{structDate}{Date}}\ derniere\_visite;}
+\DoxyCodeLine{00041\ \}\ \mbox{\hyperlink{structPatient}{Patient}};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00048\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structmaillonPat}{maillonPat}}\ \{}
+\DoxyCodeLine{00049\ \ \ \ \ \mbox{\hyperlink{structPatient}{Patient}}\ patient;}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structmaillonPat}{maillonPat}}\ *suiv;}
+\DoxyCodeLine{00051\ \}\ \mbox{\hyperlink{fonction_8h_ab90d390781163a9aafc9a4e591d321eb}{MaillonPat}},\ *\mbox{\hyperlink{structmaillonPat}{ListePat}};}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00056\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00057\ \ \ \ \ \mbox{\hyperlink{structmaillonPat}{MaillonPat}}\ *deb;}
+\DoxyCodeLine{00058\ \ \ \ \ \mbox{\hyperlink{structmaillonPat}{MaillonPat}}\ *fin;}
+\DoxyCodeLine{00059\ \}\ \mbox{\hyperlink{structFilePat}{FilePat}};}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00070\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordtype}{char}\ nom[30];}
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{int}\ nbMaxPat;}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{int}\ nbPat;}
+\DoxyCodeLine{00074\ \ \ \ \ \mbox{\hyperlink{structPatient}{Patient}}\ **patientel;}
+\DoxyCodeLine{00075\ \ \ \ \ \mbox{\hyperlink{structFilePat}{FilePat}}\ salleDattente;}
+\DoxyCodeLine{00076\ \}\ \mbox{\hyperlink{structPraticien}{Praticien}};}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00082\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structmaillonPrat}{maillonPrat}}\ \{}
+\DoxyCodeLine{00083\ \ \ \ \ \mbox{\hyperlink{structPraticien}{Praticien}}\ prat;}
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structmaillonPrat}{maillonPrat}}\ *suiv;}
+\DoxyCodeLine{00085\ \}\ \mbox{\hyperlink{fonction_8h_a53d6f22bfc5f1a40e948ce8207c270d4}{MaillonPrat}},\ *\mbox{\hyperlink{structmaillonPrat}{ListePrat}};}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00090\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keywordtype}{char}\ nom[30];}
+\DoxyCodeLine{00092\ \ \ \ \ \mbox{\hyperlink{structmaillonPrat}{ListePrat}}\ listePrat;}
+\DoxyCodeLine{00093\ \}\ \mbox{\hyperlink{structSpecialite}{Specialite}};}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00101\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00102\ \ \ \ \ \mbox{\hyperlink{structSpecialite}{Specialite}}\ *specialites[\mbox{\hyperlink{fonction_8h_a724d9c55ed0b06d25c3a79b082c34841}{MAX\_SPECIALITES}}];}
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{keywordtype}{int}\ nbSpecialites;}
+\DoxyCodeLine{00104\ \}\ \mbox{\hyperlink{structCentreMedical}{CentreMedical}};}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00117\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_af79061d7badc2241865e454bc9a2fb8c}{copier}}(\mbox{\hyperlink{structPatient}{Patient}}*\ T[],\ \textcolor{keywordtype}{int}\ i,\ \textcolor{keywordtype}{int}\ j\ ,\mbox{\hyperlink{structPatient}{Patient}}*\ R[]);}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00126\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a7b38fc165155821c93513459b3a8418c}{fusion}}(\mbox{\hyperlink{structPatient}{Patient}}*\ R[],\ \textcolor{keywordtype}{int}\ n,\ \mbox{\hyperlink{structPatient}{Patient}}*\ S[],\ \textcolor{keywordtype}{int}\ m,\ \mbox{\hyperlink{structPatient}{Patient}}*\ T[]);}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00132\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_aab33507899b94012fb9ff2036f03c029}{trieFusion}}(\mbox{\hyperlink{structPatient}{Patient}}*\ T[],\ \textcolor{keywordtype}{int}\ n);}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00138\ \mbox{\hyperlink{structFilePat}{FilePat}}\ \mbox{\hyperlink{fonction_8h_a61a63e36f72cf5bbfdbc8e286378deae}{salleAttVide}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00144\ \mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}}\ \mbox{\hyperlink{fonction_8h_a862644bda73bacad1373aeed3550a685}{estSalleAttVide}}(\mbox{\hyperlink{structFilePat}{FilePat}}\ f);}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00151\ \mbox{\hyperlink{structFilePat}{FilePat}}\ \mbox{\hyperlink{fonction_8h_a4e21853e85586b48039629ef37af2999}{enfiler}}(\mbox{\hyperlink{structFilePat}{FilePat}}\ f,\ \mbox{\hyperlink{structPatient}{Patient}}\ p);}
+\DoxyCodeLine{00152\ }
+\DoxyCodeLine{00157\ \mbox{\hyperlink{structFilePat}{FilePat}}\ \mbox{\hyperlink{fonction_8h_a9ca50449ef3f4b5dafa0f748a45f50b7}{defiler}}(\mbox{\hyperlink{structFilePat}{FilePat}}\ f);}
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00162\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a4af75a10bc6463b24e0365ba9846b4c5}{afficherFile}}(\mbox{\hyperlink{structFilePat}{FilePat}}\ f);}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00168\ \mbox{\hyperlink{structPatient}{Patient}}\ \mbox{\hyperlink{fonction_8h_adec984efab64eafed4788f7d1460e831}{recupererPatient}}(\mbox{\hyperlink{structFilePat}{FilePat}}\ f);}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00173\ \mbox{\hyperlink{structmaillonPrat}{ListePrat}}\ \mbox{\hyperlink{fonction_8h_a9176005564f84dd93c064b9604d2b3ec}{listePraticiensVide}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00179\ \mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}}\ \mbox{\hyperlink{fonction_8h_a078654b4d5d5fdfa79f0450295ee26fd}{estListePratVide}}(\mbox{\hyperlink{structmaillonPrat}{ListePrat}}\ l);}
+\DoxyCodeLine{00180\ }
+\DoxyCodeLine{00186\ \mbox{\hyperlink{structmaillonPrat}{ListePrat}}\ \mbox{\hyperlink{fonction_8h_af00f086d161c6c4808caaf0dd8384cb2}{ajouterPratEnTete}}(\mbox{\hyperlink{structmaillonPrat}{ListePrat}}\ l,\ \mbox{\hyperlink{structPraticien}{Praticien}}\ prat);}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00192\ \mbox{\hyperlink{structmaillonPrat}{ListePrat}}\ \mbox{\hyperlink{fonction_8h_a794bf6b5612a302cf962c652dd96c820}{supprimerPratEnTete}}(\mbox{\hyperlink{structmaillonPrat}{ListePrat}}\ l);}
+\DoxyCodeLine{00193\ }
+\DoxyCodeLine{00199\ \mbox{\hyperlink{structmaillonPrat}{ListePrat}}\ \mbox{\hyperlink{fonction_8h_a57f9ddde60f2ee7ccf52d4acd93704a6}{supprimerPrat}}(\mbox{\hyperlink{structmaillonPrat}{ListePrat}}\ l,\ \textcolor{keywordtype}{char}*\ nom);}
+\DoxyCodeLine{00200\ }
+\DoxyCodeLine{00205\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_acf405bcbb2a3bbba6f8f840eb53f7347}{afficherPraticiensSpe}}(\mbox{\hyperlink{structmaillonPrat}{ListePrat}}\ l,\ \textcolor{keywordtype}{char}*\ spe);}
+\DoxyCodeLine{00206\ }
+\DoxyCodeLine{00210\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a0b4a96f1539208845ba6bf3517f27289}{afficherCentre}}(\mbox{\hyperlink{structCentreMedical}{CentreMedical}}\ *centre);}
+\DoxyCodeLine{00211\ }
+\DoxyCodeLine{00217\ \mbox{\hyperlink{structPraticien}{Praticien}}\ \mbox{\hyperlink{fonction_8h_ab5fda2a385a075ca1c336e1411cbe0fe}{saisirPraticien}}(\mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}}\ *confirm);}
+\DoxyCodeLine{00218\ }
+\DoxyCodeLine{00222\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a6c4575608da86724033d2b0e5ae843d9}{ajouterPraticienCentre}}(\mbox{\hyperlink{structCentreMedical}{CentreMedical}}\ *centre);}
+\DoxyCodeLine{00223\ }
+\DoxyCodeLine{00229\ \mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}}\ \mbox{\hyperlink{fonction_8h_a753aec4687b8c4a07f8c65a726e1c288}{existePraticienDansSpe}}(\mbox{\hyperlink{structmaillonPrat}{ListePrat}}\ l,\ \textcolor{keywordtype}{char}\ *nom);}
+\DoxyCodeLine{00230\ }
+\DoxyCodeLine{00234\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a7bbf9d5ee56ef23b35dad7b867e3a9d6}{supprimerPraticienCentre}}(\mbox{\hyperlink{structCentreMedical}{CentreMedical}}\ *centre);}
+\DoxyCodeLine{00235\ }
+\DoxyCodeLine{00239\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_ad15088ef84e5deaf3a576a65eea7a577}{libererPraticien}}(\mbox{\hyperlink{structPraticien}{Praticien}}\ *prat);}
+\DoxyCodeLine{00240\ }
+\DoxyCodeLine{00246\ \mbox{\hyperlink{structPraticien}{Praticien}}\ *\mbox{\hyperlink{fonction_8h_a67adaeaff4becbed484abb3df9fa17fc}{rechercherPraticienParNom}}(\mbox{\hyperlink{structmaillonPrat}{ListePrat}}\ l,\ \textcolor{keywordtype}{char}\ *nomPrat);}
+\DoxyCodeLine{00247\ }
+\DoxyCodeLine{00252\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a003c90f1f2d4aabcd942855dd4cec370}{afficherPraticiensDispo}}(\mbox{\hyperlink{structmaillonPrat}{ListePrat}}\ l,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *nomSpe);}
+\DoxyCodeLine{00253\ }
+\DoxyCodeLine{00258\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a8988ac7c4d833ac6405ed5499cde1589}{afficherPratDispoParSpe}}(\mbox{\hyperlink{structCentreMedical}{CentreMedical}}\ *centre,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *nomSpe);}
+\DoxyCodeLine{00259\ }
+\DoxyCodeLine{00260\ }
+\DoxyCodeLine{00261\ \textcolor{comment}{/*\ Fonctions\ pour\ gérer\ les\ spécialités\ */}}
+\DoxyCodeLine{00267\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{fonction_8h_a93e0220949f895ddd4462f5d46e87621}{rechercherSpecialite}}(\mbox{\hyperlink{structCentreMedical}{CentreMedical}}\ *centre,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *nomSpe);}
+\DoxyCodeLine{00268\ }
+\DoxyCodeLine{00273\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_aed6f372bda1ac43207bf54a4ff3bc804}{supprimerSpecialite}}(\mbox{\hyperlink{structCentreMedical}{CentreMedical}}\ *centre,\ \textcolor{keywordtype}{int}\ index);}
+\DoxyCodeLine{00274\ }
+\DoxyCodeLine{00278\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_adae204213048d5f0b8fd5c2b744e6dc4}{afficherSpeTriLexico}}(\mbox{\hyperlink{structCentreMedical}{CentreMedical}}\ *centre);}
+\DoxyCodeLine{00279\ }
+\DoxyCodeLine{00280\ \textcolor{comment}{/*\ Fonctions\ utilitaires\ pour\ trier\ les\ spécialités\ */}}
+\DoxyCodeLine{00285\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_abea6f2a60bc32d064e7d044f18f45271}{triEchangeSpeLexico}}(\mbox{\hyperlink{structSpecialite}{Specialite}}\ *tab[],\ \textcolor{keywordtype}{int}\ n);}
+\DoxyCodeLine{00286\ }
+\DoxyCodeLine{00292\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a53ddfb449d1418370ae60df9d8e2245d}{echanger}}(\mbox{\hyperlink{structSpecialite}{Specialite}}\ *tab[],\ \textcolor{keywordtype}{int}\ i,\ \textcolor{keywordtype}{int}\ j);}
+\DoxyCodeLine{00293\ }
+\DoxyCodeLine{00299\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{fonction_8h_a4c0c2ee1bc17084f61cd051c6cf42f42}{plusGrand}}(\mbox{\hyperlink{structSpecialite}{Specialite}}\ *tab[],\ \textcolor{keywordtype}{int}\ n);}
+\DoxyCodeLine{00300\ }
+\DoxyCodeLine{00301\ }
+\DoxyCodeLine{00302\ }
+\DoxyCodeLine{00303\ \textcolor{comment}{/*\ Fonctions\ pour\ créer\ /\ gérer\ les\ patients\ */}}
+\DoxyCodeLine{00310\ \mbox{\hyperlink{structPatient}{Patient}}\ \mbox{\hyperlink{fonction_8h_a87624c73bafe75d844b633285f47b88b}{creerPatient}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *nom,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *numSecu,\ \mbox{\hyperlink{structDate}{Date}}\ derniereVisite);}
+\DoxyCodeLine{00311\ }
+\DoxyCodeLine{00315\ \mbox{\hyperlink{structPatient}{Patient}}\ \mbox{\hyperlink{fonction_8h_a6621d8d6a8e457a8027a863e90c7d8c2}{saisirPatient}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00316\ }
+\DoxyCodeLine{00320\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a8ab8ec75ed8bb2565c3145d223cdcbc8}{gererArriveePatient}}(\mbox{\hyperlink{structCentreMedical}{CentreMedical}}\ *centre);}
+\DoxyCodeLine{00321\ }
+\DoxyCodeLine{00328\ \mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}}\ \mbox{\hyperlink{fonction_8h_a85202d65c9014c7cae502b1f1288558e}{tenterAjoutPatient}}(\mbox{\hyperlink{structPraticien}{Praticien}}\ *prat,\ \mbox{\hyperlink{structPatient}{Patient}}\ pat,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *nomPrat);}
+\DoxyCodeLine{00329\ }
+\DoxyCodeLine{00336\ \mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}}\ \mbox{\hyperlink{fonction_8h_a24d6f42c88c64f1422c7b79b46179372}{saisirEtVerifierSpecialite}}(\mbox{\hyperlink{structCentreMedical}{CentreMedical}}\ *centre,\ \textcolor{keywordtype}{char}\ *nomSpe,\ \textcolor{keywordtype}{int}\ *index);}
+\DoxyCodeLine{00337\ }
+\DoxyCodeLine{00343\ \mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}}\ \mbox{\hyperlink{fonction_8h_a5ddb5c18025fc52483f04819a52a5303}{gererPatientSuivi}}(\mbox{\hyperlink{structSpecialite}{Specialite}}\ *spe,\ \mbox{\hyperlink{structPatient}{Patient}}\ pat);}
+\DoxyCodeLine{00344\ }
+\DoxyCodeLine{00351\ \mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}}\ \mbox{\hyperlink{fonction_8h_aa4c2a61ca57f05b111f3a1d9b9182aa9}{gererPatientNonSuivi}}(\mbox{\hyperlink{structSpecialite}{Specialite}}\ *spe,\ \textcolor{keywordtype}{char}\ *nomSpe,\ \mbox{\hyperlink{structPatient}{Patient}}\ pat);}
+\DoxyCodeLine{00352\ }
+\DoxyCodeLine{00354\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a8ab8ec75ed8bb2565c3145d223cdcbc8}{gererArriveePatient}}(\mbox{\hyperlink{structCentreMedical}{CentreMedical}}\ *centre);}
+\DoxyCodeLine{00355\ }
+\DoxyCodeLine{00356\ }
+\DoxyCodeLine{00357\ \textcolor{comment}{/*\ Fonctions\ de\ consultation\ et\ modification\ de\ la\ patientèle\ */}}
+\DoxyCodeLine{00362\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a60cea4d40a8db31644f52a28c8d30e79}{MAJDateDerVisite}}(\mbox{\hyperlink{structPraticien}{Praticien}}\ *prat,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *numSecu);}
+\DoxyCodeLine{00363\ }
+\DoxyCodeLine{00367\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a67b4f7e5a5fb489d2f22e1b00dafcce4}{appelerPatient}}(\mbox{\hyperlink{structPraticien}{Praticien}}\ *prat);}
+\DoxyCodeLine{00368\ }
+\DoxyCodeLine{00374\ \mbox{\hyperlink{structPatient}{Patient}}\ *\mbox{\hyperlink{fonction_8h_acd7c84b6607ba70a9b3202ee213caa01}{rechercherPatientParNumSecu}}(\mbox{\hyperlink{structPraticien}{Praticien}}\ *prat,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *numSecu);}
+\DoxyCodeLine{00375\ }
+\DoxyCodeLine{00381\ \mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}}\ \mbox{\hyperlink{fonction_8h_a2e19c1312ef35e5bee883f3ca9ccd299}{supprimerPatientParNSS}}(\mbox{\hyperlink{structPraticien}{Praticien}}\ *p,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *numeroSecu);}
+\DoxyCodeLine{00382\ }
+\DoxyCodeLine{00386\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a3e3d9f0d57f74f5d2c3bbf11eae1d4d0}{affichePatienteleDate}}(\mbox{\hyperlink{structPraticien}{Praticien}}\ *prat);}
+\DoxyCodeLine{00387\ }
+\DoxyCodeLine{00391\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_af1756761f4c6282767f3c2d194addf98}{affichPatientelLexico}}(\mbox{\hyperlink{structPraticien}{Praticien}}\ *prat);}
+\DoxyCodeLine{00392\ }
+\DoxyCodeLine{00397\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a0bbdada6d558ea0031f114eba131db4b}{afficherPatientsPasVenusDepuis}}(\mbox{\hyperlink{structPraticien}{Praticien}}\ *prat,\ \mbox{\hyperlink{structDate}{Date}}\ dateRef);}
+\DoxyCodeLine{00398\ }
+\DoxyCodeLine{00403\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a3065db8e3731695c8312c0a45569706e}{supprimerPatientsPasVenusDepuis}}(\mbox{\hyperlink{structPraticien}{Praticien}}\ *prat,\ \mbox{\hyperlink{structDate}{Date}}\ dateRef);}
+\DoxyCodeLine{00404\ }
+\DoxyCodeLine{00405\ }
+\DoxyCodeLine{00406\ \textcolor{comment}{/*\ Utilitaires\ pour\ la\ saisie\ et\ la\ gestion\ de\ chaînes/dates\ */}}
+\DoxyCodeLine{00408\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_ad4f8173de065316f7d42497060a7792e}{viderBuffer}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00409\ }
+\DoxyCodeLine{00414\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_aefae46fbe8d628ca5236a88a1a4fd8ae}{nettoyerSaisieFgets}}(\textcolor{keywordtype}{char}\ *chaine,\ \textcolor{keywordtype}{int}\ taille);}
+\DoxyCodeLine{00415\ }
+\DoxyCodeLine{00419\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a6cda2fcd7d47889eb7a6b625048e0f0a}{capitaliserNom}}(\textcolor{keywordtype}{char}\ *nom);}
+\DoxyCodeLine{00420\ }
+\DoxyCodeLine{00424\ \mbox{\hyperlink{structDate}{Date}}\ \mbox{\hyperlink{fonction_8h_ae541f39668b8e4db2f808d0699c36d45}{saisirDate}}();}
+\DoxyCodeLine{00425\ }
+\DoxyCodeLine{00432\ \mbox{\hyperlink{structDate}{Date}}\ \mbox{\hyperlink{fonction_8h_a1ae9a065fbdd512cc6f67beeaca3ea79}{creerDate}}(\textcolor{keywordtype}{int}\ jour,\ \textcolor{keywordtype}{int}\ mois,\ \textcolor{keywordtype}{int}\ annee);}
+\DoxyCodeLine{00433\ }
+\DoxyCodeLine{00437\ \mbox{\hyperlink{structDate}{Date}}\ \mbox{\hyperlink{fonction_8h_a66e1186abf6880c28a03e2d1672fcb14}{dateNulle}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00438\ }
+\DoxyCodeLine{00443\ \mbox{\hyperlink{fonction_8h_a426c0d223e7dc6b87d723c4c0c0e1f58}{Booleen}}\ \mbox{\hyperlink{fonction_8h_ade3a9d4a64b5ac36a91c2f6f2b9a76f1}{saisieOui}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ message[]);}
+\DoxyCodeLine{00444\ \textcolor{keywordtype}{void}\ attendreEntree(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00445\ }
+\DoxyCodeLine{00446\ }
+\DoxyCodeLine{00447\ \textcolor{comment}{/*\ Menus\ d'interaction\ (affichage)\ */}}
+\DoxyCodeLine{00449\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a265d6e425762c582d31637361450de18}{afficherMenuPrincipal}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00450\ }
+\DoxyCodeLine{00452\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a49826090aa276f80947f9a943fe04b19}{afficherMenuSecretaire}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00453\ }
+\DoxyCodeLine{00455\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a2d483ca4fadf4f2e18d49b3efc17b7ff}{afficherMenuPraticien}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00456\ }
+\DoxyCodeLine{00457\ \textcolor{comment}{/*\ Entrée\ /\ sortie\ (sauvegarde\ /\ chargement)\ */}}
+\DoxyCodeLine{00462\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a29ab33f72564ffa03989d05c9330e550}{ecrire1Patient}}(FILE\ *fs,\ \mbox{\hyperlink{structPatient}{Patient}}\ *p);}
+\DoxyCodeLine{00463\ }
+\DoxyCodeLine{00468\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a4360124bf1e226d905e714d9b98428ca}{ecrirePatientele}}(FILE\ *fs,\ \mbox{\hyperlink{structPraticien}{Praticien}}\ *prat);}
+\DoxyCodeLine{00469\ }
+\DoxyCodeLine{00474\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a3a3079e94c7864706dfb32b363f0fc7d}{ecrireSalleDatt}}(FILE\ *fs,\ \mbox{\hyperlink{structFilePat}{FilePat}}\ SalleAtt);}
+\DoxyCodeLine{00475\ }
+\DoxyCodeLine{00480\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a32eb57929891473effc3224becb74032}{ecrire1Praticien}}(FILE\ *fs,\ \mbox{\hyperlink{structPraticien}{Praticien}}\ *prat);}
+\DoxyCodeLine{00481\ }
+\DoxyCodeLine{00487\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a1f489b2f2ff4883060e3c086a48e7fde}{ecrireListePrat}}(FILE\ *fs,\ \mbox{\hyperlink{structSpecialite}{Specialite}}\ *spe,\ \textcolor{keywordtype}{int}\ nbPrat);}
+\DoxyCodeLine{00488\ }
+\DoxyCodeLine{00493\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_aacd97c49aa9415bea2c909874821cd9b}{ecrire1Specialite}}(FILE\ *fs,\ \mbox{\hyperlink{structSpecialite}{Specialite}}\ *spe);}
+\DoxyCodeLine{00494\ }
+\DoxyCodeLine{00499\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_ac39aa9f9330e4cc7d68ca219d8856873}{ecrireCentre}}(FILE\ *fs,\ \mbox{\hyperlink{structCentreMedical}{CentreMedical}}*\ centre);}
+\DoxyCodeLine{00500\ }
+\DoxyCodeLine{00506\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{fonction_8h_af8183091e4455bc29dc6a2299d38b900}{sauvegardeCentre}}(\mbox{\hyperlink{structCentreMedical}{CentreMedical}}\ *centre,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *nomFichier);}
+\DoxyCodeLine{00507\ }
+\DoxyCodeLine{00512\ \mbox{\hyperlink{structPatient}{Patient}}\ \mbox{\hyperlink{fonction_8h_ae4c9fde44f4d46caf4037f5fd3153c0a}{lire1PatientValeur}}(FILE\ *f);}
+\DoxyCodeLine{00513\ }
+\DoxyCodeLine{00518\ \mbox{\hyperlink{structPatient}{Patient}}\ *\mbox{\hyperlink{fonction_8h_a1e27e11d3f25fb7b8afffe6146867eca}{lire1PatientPtr}}(FILE\ *f);}
+\DoxyCodeLine{00519\ }
+\DoxyCodeLine{00524\ \mbox{\hyperlink{structFilePat}{FilePat}}\ \mbox{\hyperlink{fonction_8h_a645da4cf68bf0c75974bf295fe8656d6}{lireSalleDatt}}(FILE\ *f);}
+\DoxyCodeLine{00525\ }
+\DoxyCodeLine{00530\ \mbox{\hyperlink{structPraticien}{Praticien}}\ \mbox{\hyperlink{fonction_8h_a286b356aa52f15b408b8d77f3c5af5ff}{lire1Praticien}}(FILE\ *f);}
+\DoxyCodeLine{00531\ }
+\DoxyCodeLine{00537\ \mbox{\hyperlink{structmaillonPrat}{ListePrat}}\ \mbox{\hyperlink{fonction_8h_a134b50478c4d677ef0db1eb3d32c336b}{lireListePrat}}(FILE\ *f,\ \textcolor{keywordtype}{int}\ nbPrat);}
+\DoxyCodeLine{00538\ }
+\DoxyCodeLine{00543\ \mbox{\hyperlink{structSpecialite}{Specialite}}\ *\mbox{\hyperlink{fonction_8h_a3d963f3c0412cf07c44d5f8b51ea3e92}{lireSpecialite}}(FILE\ *f);}
+\DoxyCodeLine{00544\ }
+\DoxyCodeLine{00549\ \mbox{\hyperlink{structCentreMedical}{CentreMedical}}*\ \mbox{\hyperlink{fonction_8h_a32629d5b489fbef1bc28ddead400d93e}{lireCentre}}(FILE\ *f);}
+\DoxyCodeLine{00550\ }
+\DoxyCodeLine{00555\ \mbox{\hyperlink{structCentreMedical}{CentreMedical}}*\ \mbox{\hyperlink{fonction_8h_afe74c2325137fd176fd370082312d232}{chargementCentre}}(\textcolor{keywordtype}{char}*\ nomfich);}
+\DoxyCodeLine{00556\ }
+\DoxyCodeLine{00557\ \textcolor{comment}{/*\ Libération\ mémoire\ */}}
+\DoxyCodeLine{00561\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_a9ac46f0553bcaaef7c3131bc59368fa6}{libererPatient}}(\mbox{\hyperlink{structPatient}{Patient}}\ *pat);}
+\DoxyCodeLine{00562\ }
+\DoxyCodeLine{00566\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_ad15088ef84e5deaf3a576a65eea7a577}{libererPraticien}}(\mbox{\hyperlink{structPraticien}{Praticien}}\ *prat);}
+\DoxyCodeLine{00567\ }
+\DoxyCodeLine{00571\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_acb6616ee489668c82d2ada2b96b9d7f1}{libererListePraticien}}(\mbox{\hyperlink{structmaillonPrat}{ListePrat}}\ l);}
+\DoxyCodeLine{00572\ }
+\DoxyCodeLine{00576\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_aa4155a6e77b85086331e080b355b0874}{libererSpecialite}}(\mbox{\hyperlink{structSpecialite}{Specialite}}\ *spe);}
+\DoxyCodeLine{00577\ }
+\DoxyCodeLine{00581\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{fonction_8h_aa39965aef7d8e22cba6cb3b53f6751dc}{libererCentre}}(\mbox{\hyperlink{structCentreMedical}{CentreMedical}}\ *centre);}
+
+\end{DoxyCode}

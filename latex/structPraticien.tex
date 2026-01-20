@@ -1,0 +1,56 @@
+\doxysection{Praticien Struct Reference}
+\hypertarget{structPraticien}{}\label{structPraticien}\index{Praticien@{Praticien}}
+
+
+Représentation d\textquotesingle{}un praticien.  
+
+
+
+
+{\ttfamily \#include $<$fonction.\+h$>$}
+
+
+
+Collaboration diagram for Praticien\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=236pt]{structPraticien__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structPraticien_aec85d6e170e53bf7e7c834329e1b947e}\label{structPraticien_aec85d6e170e53bf7e7c834329e1b947e} 
+char {\bfseries nom} \mbox{[}30\mbox{]}
+\item 
+\Hypertarget{structPraticien_a5054feaf3d6521c3964d085ae66720ad}\label{structPraticien_a5054feaf3d6521c3964d085ae66720ad} 
+int {\bfseries nb\+Max\+Pat}
+\item 
+\Hypertarget{structPraticien_aba8d33f718ca60728476e4bcae61ae0b}\label{structPraticien_aba8d33f718ca60728476e4bcae61ae0b} 
+int {\bfseries nb\+Pat}
+\item 
+\Hypertarget{structPraticien_a32374309f75d671fc8a22dc821a5bab2}\label{structPraticien_a32374309f75d671fc8a22dc821a5bab2} 
+\mbox{\hyperlink{structPatient}{Patient}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} {\bfseries patientel}
+\item 
+\Hypertarget{structPraticien_aa2b04f5d03e8f9eb74eb5e8d52d2e29e}\label{structPraticien_aa2b04f5d03e8f9eb74eb5e8d52d2e29e} 
+\mbox{\hyperlink{structFilePat}{File\+Pat}} {\bfseries salle\+Dattente}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Représentation d\textquotesingle{}un praticien. 
+
+
+\begin{DoxyItemize}
+\item {\ttfamily nom} \+: nom du praticien
+\item {\ttfamily nb\+Max\+Pat} \+: capacité maximale de la patientèle
+\item {\ttfamily nb\+Pat} \+: nombre courant de patients
+\item {\ttfamily patientel} \+: tableau de pointeurs vers \doxylink{structPatient}{Patient} (trié)
+\item {\ttfamily salle\+Dattente} \+: file d\textquotesingle{}attente des patients 
+\end{DoxyItemize}
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{fonction_8h}{fonction.\+h}}\end{DoxyCompactItemize}
